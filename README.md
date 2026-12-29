@@ -22,7 +22,7 @@
 |---|---|
 | eigo-map | 英語さかのぼりマップ（f96f23c3-b35c-4608-be1c-47c9b17dcb01） |
 | sansu-sugaku-map | 算数・数学さかのぼりマップ（e6b9b7d3-cf11-4ccc-913a-fd2feeccdd48） |
-| sansu-map | 算数さかのぼりマップ（cf9e614e-5dbc-427f-83e1-2860db9e309a） |
+| sansu-map | （2026-12-29 に廃止。中身は sansu-sugaku-map にすべて入っている。古いリンク用に、算数・数学マップへ移る転送ページだけ残す） |
 | rika-map | 理科さかのぼりマップ（fe11e357-1b4c-48e8-a27e-01f2c8e13386） |
 | kanji-goku | 漢字・語句ツール（0b97954c-7535-4af1-9373-33ae150e2f59） |
 | kanji50 | 漢字50問テスト練習プリント（517d6211-e3bb-4e7d-a09c-3b16e25b5d0f） |
