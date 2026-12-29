@@ -28,13 +28,13 @@ input,select,textarea{width:100%;min-height:62px;border:2px solid #6b7686;border
 .kd .row{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-color:var(--line);color:var(--ink);font-weight:400;font-size:20px;margin:10px 0}.kd .row b{display:block;font-size:22px;overflow-wrap:anywhere}.row>span:first-child{flex:1}.row em{font-style:normal;flex:none;font-weight:700;font-size:17px;border-radius:8px;padding:2px 10px;background:#eceff3}
 .kd .row.auto{background:var(--soft);border-color:#e0b000}.kd .row.auto em{background:var(--head)}.kd .row.ok{background:var(--pale);border-color:var(--blue)}.row.ok em{background:var(--blue);color:#fff}.row em.ng{background:var(--red);color:#fff}
 ul{list-style:none;padding:0;margin:12px 0}li{border-top:2px solid #e1e5ea;padding:12px 0}li b{font-size:22px}li:last-child{border-bottom:2px solid #e1e5ea}
-.pick button{display:flex;align-items:center;gap:14px;text-align:left;border-color:var(--line);color:var(--ink);font-size:23px;margin:10px 0;font-variant-numeric:tabular-nums}.pick button::before{content:"";width:36px;height:36px;border:2.5px solid #6b7686;border-radius:50%;flex:none;display:grid;place-items:center}.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.pick button[aria-pressed=true]::before{content:"✓";background:#fff;color:var(--blue);border-color:#fff;font-size:26px;line-height:1}.pick small{font-size:16px;font-weight:400;display:block}
+.pick button{display:flex;align-items:center;gap:14px;text-align:left;border-color:var(--line);color:var(--ink);font-size:23px;margin:10px 0;font-variant-numeric:tabular-nums}.pick button::before{content:"";width:36px;height:36px;border:2.5px solid #6b7686;border-radius:50%;flex:none;display:grid;place-items:center}.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.pick button[aria-pressed=true]::before{content:"✓";background:#fff;color:var(--blue);border-color:#fff;font-size:26px;line-height:1}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kd .seg button{margin:0;padding:8px 2px;border-color:var(--line);color:var(--ink)}.kd .seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal span{font-size:16px;color:var(--sub)}.kd .cal button{margin:0;padding:0;min-height:50px;border-radius:12px;border-color:transparent;color:var(--ink);background:#eef1f5}.kd .cal button[aria-pressed=true]{background:var(--blue);color:#fff}.kd .cal button:disabled{background:none;color:#8b94a1}.calh{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;text-align:center;font-weight:700;font-size:22px;margin:14px 0}.kd .calh button{min-height:52px;margin:0;font-size:18px;padding:4px}
 .final{background:var(--blue);color:#fff;border-radius:20px;padding:26px 20px;margin:18px 0;font-size:20px}.final b{display:block;font-size:34px;line-height:1.35}
-.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px max(16px,calc(50vw - 300px)) calc(10px + env(safe-area-inset-bottom,0px))}.kd .foot button{margin:0}.foot p{margin:0 0 6px;font-weight:700;text-align:center}
+.foot{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px max(16px,calc(50vw - 300px)) calc(10px + env(safe-area-inset-bottom,0px))}.kd .foot button{margin:0}.foot p{margin:0 0 6px;font-weight:700;text-align:center}
 details{margin:16px 0}summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:48px;display:flex;align-items:center;text-decoration:underline}.say{white-space:pre-wrap;background:#f1f3f6;border-radius:14px;padding:16px;font-size:18px;overflow-wrap:anywhere}
 .menu{margin-top:44px;border-top:6px solid #eceff3;padding-top:8px}
 .prac{background:var(--ink);color:#fff;padding:10px max(16px,calc(50vw - 300px));display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:17px;line-height:1.35}.prac button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:12px;min-height:46px;padding:4px 12px;font-size:17px;font-weight:700}
@@ -42,6 +42,13 @@ dialog{border:0;border-radius:20px;padding:22px 18px;width:min(560px,calc(100vw 
 .toast{position:fixed;left:12px;right:12px;bottom:calc(104px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;z-index:9;font-weight:700;text-align:center;box-shadow:0 4px 18px #0005}
 .busy{opacity:.55;pointer-events:none}@media(max-width:350px){h1{font-size:27px}.kd .seg button{font-size:18px}}
 .kd a.btn{display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 18px;border:2px solid var(--blue);border-radius:16px;background:#fff;color:var(--blue);font-size:21px;font-weight:700;text-decoration:none}
+.gridw.tall{max-height:72dvh}.gridw{overflow:auto;margin:12px -16px;padding:0 16px 6px;overscroll-behavior-x:contain}.grid{border-collapse:separate;border-spacing:4px;margin-left:-4px;min-width:100%}
+.grid th{font-size:18px;line-height:1.25;padding:4px 2px;background:#fff;font-variant-numeric:tabular-nums}.grid thead th{position:sticky;top:0;z-index:2}.grid tbody th{position:sticky;left:-16px;z-index:1;width:62px;min-width:62px;text-align:left;padding-left:2px}.grid thead th:first-child{left:-16px;z-index:3}.grid small{font-size:14px}.grid .w0{color:var(--red)}.grid .w6{color:var(--blue)}
+.grid td{padding:0;min-width:62px;height:58px;text-align:center}.grid td i{display:grid;place-items:center;height:58px;border-radius:10px;background:#eef0f3;color:#7b8492;font-style:normal;font-size:20px}
+.kd .grid .cell{margin:0;padding:2px;min-height:58px;height:100%;border-radius:10px;font-size:18px;line-height:1.2;color:var(--ink);border-color:var(--line);overflow-wrap:anywhere}.grid .cell small{display:block;font-weight:700}
+.kd .grid .wish{color:var(--blue);border-color:var(--blue);font-size:26px}.grid .wish::before{content:"○"}.kd .grid .wish[aria-pressed=true]{background:var(--blue);color:#fff}.grid .wish[aria-pressed=true]::before{content:"✓"}
+.board .grid td{min-width:88px;height:66px}.board .grid td i,.kd .board .grid .cell{min-height:66px}.kd .grid .want{background:var(--soft);border-color:#e0b000;font-size:20px}.grid .want em{display:block;font-style:normal;font-size:14px;background:var(--red);color:#fff;border-radius:6px;margin:2px auto 0;width:max-content;padding:1px 6px}.kd .grid .set{background:var(--blue);border-color:var(--blue);color:#fff;font-size:17px}.kd .grid .free{color:var(--sub);font-weight:400}.kd .grid .off{background:#eef0f3;color:var(--sub);font-weight:400;font-size:15px}
+.key{font-size:17px}.key span{display:inline-block;margin-right:14px;white-space:nowrap}.key b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#eef0f3;color:#7b8492}.key .o{background:#fff;border:2px solid var(--blue);color:var(--blue)}.key .v{background:var(--blue);color:#fff}
 </style></head>
 <body><div id="app"></div>
 <script>
@@ -106,15 +113,16 @@ var KD = (function () {
     return out;
   }
 
-  // 仮の割り当てを作り直す。確定ずみ・手で決めた分は動かさない。
-  // 優先順：①決まる家庭の数を最大に ②「いちばん都合がよい」時間に入る家庭を多く ③先に答えた家庭を優先
+  // だれをどの枠に入れると全員が入るかを試しに計算する（決めるのは人。画面で「入れなくなる家庭」を知らせるために使う）
+  // 優先順：①決まる家庭の数を最大に ②「いちばんよい」時間に入る家庭を多く ③来られる枠が少ない家庭 ④先に答えた家庭
   function assign(S, now) {
     drop(S.assigns, function (a) { return a.status === 'auto'; });
     var taken = {}, placed = {};
     S.assigns.forEach(function (a) { taken[a.slot] = 1; placed[a.family] = 1; });
     var slots = S.slots.filter(function (s) { return !s.closed && !taken[s.id]; });
     var rs = S.replies.filter(function (r) { return !placed[r.family] && r.ok; });
-    rs.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    var left = {}; rs.forEach(function (r) { var ok = oks(r); left[r.family] = slots.filter(function (s) { return ok.indexOf(s.id) >= 0; }).length; });
+    rs.sort(function (a, b) { return left[a.family] - left[b.family] || (a.at < b.at ? -1 : a.at > b.at ? 1 : 0); });
     var n = rs.length; if (!n) return;
     var NG = 1e12, NONE = 1e9;
     var c = rs.map(function (r, i) {
@@ -178,7 +186,7 @@ var KD = (function () {
     var none = !!q.none;
     if (!ok.length && !none) fail('来られる時間を1つ以上選んでください');
     if (none) ok = [];
-    return { ok: ok.join(' '), first: ok.indexOf(q.first) >= 0 ? q.first : '', none: none ? 1 : 0, comment: str(q.comment, 500) };
+    return { ok: ok.join(' '), first: ok.indexOf(q.first) >= 0 ? q.first : '', none: none ? 1 : 0, comment: str(q.comment, 500), topic: str(q.topic, 500) };
   }
   function putReply(S, f, r, now) {
     drop(S.replies, function (x) { return x.family === f.id; });
@@ -190,19 +198,17 @@ var KD = (function () {
   var PARENT = {
     get: function (S, q, env) {
       var f = famByToken(S, q.t), a = byFam(S.assigns, f.id), r = byFam(S.replies, f.id), out = head(S, env.now);
-      out.name = f.name; out.hasEmail = !!f.email;
+      out.name = f.name;
       if (a && a.status === 'confirmed') { out.confirmed = when(find(S.slots, a.slot)); out.seen = !!f.seen; return out; }
       out.slots = openList(S, f.id, env.now);
-      if (r) out.reply = { ok: oks(r), first: r.first, none: r.none, comment: r.comment };
+      if (r) out.reply = { ok: oks(r), first: r.first, none: r.none, comment: r.comment, topic: r.topic || '' };
       return out;
     },
     reply: function (S, q, env) {
       var f = famByToken(S, q.t), a = byFam(S.assigns, f.id);
       if (a && a.status === 'confirmed') fail('日時はすでに決まっています。変更は、教室へ直接ご連絡ください');
       if (closed(S, env.now)) fail('回答の締切を過ぎています。教室へ直接ご連絡ください');
-      var m = email(q.email), r = readReply(S, q, f.id);
-      if (m) f.email = m;
-      putReply(S, f, r, env.now); assign(S, env.now); return { done: true };
+      putReply(S, f, readReply(S, q, f.id), env.now); return { done: true };
     },
     seen: function (S, q, env) { var f = famByToken(S, q.t), a = byFam(S.assigns, f.id); if (!a || a.status !== 'confirmed') fail('日時が変わりました。画面を開き直してください'); if (when(find(S.slots, a.slot)) !== q.when) fail('日時が変わりました。画面を開き直してください'); if (!f.seen) f.seen = env.now; },
     // 全員共通のリンクから、名前と電話番号の下4桁で自分の回答・決まった日時を見る
@@ -222,7 +228,7 @@ var KD = (function () {
       if (closed(S, env.now)) fail('回答の締切を過ぎています。教室へ直接ご連絡ください');
       var name = line(q.name, 60) || fail('お子さまのお名前を入れてください');
       if (S.inbox.length >= 300) fail('受付が混み合っています。教室へ直接ご連絡ください');
-      var m = email(q.email), r = readReply(S, q, '');
+      var r = readReply(S, q, '');
       var pin = pinOf(q.pin), hit = S.families.filter(function (f) { return norm(f.name) === norm(name) || norm(f.alias) === norm(name); }), f = hit[0];
       // 名簿を使っていないときは、答えた人をそのまま名簿に加える
       if (!f && !S.families.some(function (x) { return x.src !== 'web'; })) {
@@ -230,13 +236,12 @@ var KD = (function () {
         S.families.push(f); hit = [f];
       }
       // 名簿と1件だけ一致し、まだ回答のない家庭だけ自動でつなぐ。ほかは塾で確認する（返す内容は同じにして、名簿にあるかどうかを外から分からなくする）
-      if (hit.length === 1 && !byFam(S.replies, f.id) && !byFam(S.assigns, f.id) && !(m && f.email && f.email !== m)) {
-        if (m) f.email = m;
+      if (hit.length === 1 && !byFam(S.replies, f.id) && !byFam(S.assigns, f.id)) {
         f.pin = pin; f.alias = name;
-        putReply(S, f, r, env.now); assign(S, env.now);
+        putReply(S, f, r, env.now);
       } else {
         drop(S.inbox, function (x) { return x.pin === pin && norm(x.name) === norm(name); }); // 同じ人の送り直しは新しいほうだけ残す
-        r.id = env.id(); r.at = env.now; r.name = name; r.grade = line(q.grade, 20); r.email = m; r.pin = pin; S.inbox.push(r);
+        r.id = env.id(); r.at = env.now; r.name = name; r.grade = line(q.grade, 20); r.email = ''; r.pin = pin; S.inbox.push(r);
       }
       return { done: true };
     }
@@ -271,7 +276,7 @@ var KD = (function () {
       return { added: n, dup: dup };
     },
     saveFamily: function (S, q) { var f = must(S.families, q.id), name = line(q.name, 60) || fail('名前を入れてください'), m = email(q.email); f.name = name; f.grade = line(q.grade, 20); f.email = m; },
-    delFamily: function (S, q, env) { must(S.families, q.id); var fn = function (x) { return x.family === q.id; }; drop(S.families, function (f) { return f.id === q.id; }); drop(S.replies, fn); drop(S.assigns, fn); assign(S, env.now); },
+    delFamily: function (S, q, env) { must(S.families, q.id); var fn = function (x) { return x.family === q.id; }; drop(S.families, function (f) { return f.id === q.id; }); drop(S.replies, fn); drop(S.assigns, fn); },
     addSlots: function (S, q, env) {
       var L = +q.len, G = +q.gap || 0, a = mins(q.from), b = mins(q.to), ba = q.bfrom ? mins(q.bfrom) : null, bb = q.bto ? mins(q.bto) : null, n = 0, skip = 0;
       if (!(L >= 5 && L <= 180) || !(G >= 0 && G <= 120)) fail('1回の時間と間の時間を確かめてください');
@@ -290,37 +295,29 @@ var KD = (function () {
       });
       if (S.slots.length > 600) fail('枠が多すぎます（600まで）');
       if (!n && !skip) fail('その時間の中に、1つも枠が入りません');
-      sortSlots(S); assign(S, env.now); return { added: n, skip: skip };
+      sortSlots(S); return { added: n, skip: skip };
     },
-    closeSlot: function (S, q, env) { var s = must(S.slots, q.id); if (q.closed) unpinned(S, s.id); s.closed = q.closed ? 1 : 0; assign(S, env.now); },
+    closeSlot: function (S, q, env) { var s = must(S.slots, q.id); if (q.closed) unpinned(S, s.id); s.closed = q.closed ? 1 : 0; },
     delSlots: function (S, q, env) {
       var ids = q.ids || []; ids.forEach(function (id) { unpinned(S, id); });
       drop(S.slots, function (s) { return ids.indexOf(s.id) >= 0; });
       S.replies.concat(S.inbox).forEach(function (r) { r.ok = oks(r).filter(function (i) { return ids.indexOf(i) < 0; }).join(' '); if (ids.indexOf(r.first) >= 0) r.first = ''; });
-      assign(S, env.now);
     },
-    place: function (S, q, env) {
-      var f = must(S.families, q.family), cur = byFam(S.assigns, f.id);
-      if (q.slot) {
-        var s = must(S.slots, q.slot); if (s.closed) fail('その枠は止めてあります');
-        if (cur && cur.slot === s.id && cur.status !== 'auto') return;
-        unpinned(S, s.id);
-      }
-      drop(S.assigns, function (a) { return a.family === f.id || (q.slot && a.slot === q.slot); });
-      if (q.slot) S.assigns.push({ family: f.id, slot: q.slot, status: 'fixed', at: env.now });
-      f.told = f.seen = ''; assign(S, env.now);
+    // 枠に家庭を入れて決定する。from = 画面で見ていた、その家庭の今の枠。wish = 希望した枠として決めるとき true
+    decide: function (S, q, env) {
+      var f = must(S.families, q.family), s = must(S.slots, q.slot), cur = byFam(S.assigns, f.id), r = byFam(S.replies, f.id);
+      if (s.closed) fail('その時間は、使わないことにしてあります');
+      S.assigns.forEach(function (a) { if (a.slot === s.id && a.family !== f.id) fail('その時間は、先に' + (find(S.families, a.family) || {}).name + 'さんに決まりました'); });
+      if ((cur ? cur.slot : '') !== (q.from || '')) fail(f.name + 'さんの日時が、見ている間に変わりました。もう一度確かめてください');
+      if (q.wish && oks(r).indexOf(s.id) < 0) fail(f.name + 'さんの希望が、見ている間に変わりました。もう一度確かめてください');
+      if (cur && cur.slot === s.id) return;
+      drop(S.assigns, function (a) { return a.family === f.id; });
+      S.assigns.push({ family: f.id, slot: s.id, status: 'confirmed', at: env.now }); f.told = f.seen = '';
+      log(S, env, f, 'confirm', cur ? '変更' : '決定', when(s));
     },
-    confirm: function (S, q, env) {
-      var link = linkBase(q), res = [];
-      (q.list || []).forEach(function (x) {
-        var f = find(S.families, x.family), a = f && byFam(S.assigns, f.id);
-        if (!a || a.slot !== x.slot) { res.push({ id: x.family, ok: false, changed: true, why: '見ている間に日時が変わったので、確定していません' }); return; }
-        if (a.status === 'confirmed') return;
-        a.status = 'confirmed'; a.at = env.now; f.told = f.seen = '';
-        log(S, env, f, 'confirm', '確定', when(find(S.slots, a.slot)));
-        if (q.mail) res.push(mailTo(S, env, f, 'confirm', link));
-      });
-      assign(S, env.now); return { res: res };
+    undecide: function (S, q, env) {
+      var f = must(S.families, q.family), a = byFam(S.assigns, f.id); if (!a) return;
+      drop(S.assigns, function (x) { return x.family === f.id; }); f.told = f.seen = ''; log(S, env, f, 'confirm', '取り消し', when(find(S.slots, a.slot)));
     },
     send: function (S, q, env) { var link = linkBase(q); return { res: (q.ids || []).map(function (id) { return mailTo(S, env, must(S.families, id), q.kind, link); }) }; },
     mark: function (S, q, env) { var f = must(S.families, q.id); if (q.kind === 'confirm') { var a = byFam(S.assigns, f.id); if (!a || a.status !== 'confirmed') fail('まだ確定していません'); } if (q.kind === 'confirm') f.seen = q.undo ? '' : env.now; else f.asked = q.undo ? '' : env.now; log(S, env, f, q.kind, '手で記録', q.undo ? '取り消した' : '伝えたことにした'); },
@@ -329,18 +326,18 @@ var KD = (function () {
       S.settings[k] = q.undo ? '' : env.now; log(S, env, null, q.kind, 'LINE（全員）', q.undo ? '取り消した' : '送ったことにした');
     },
     reply: function (S, q, env) {
-      var f = must(S.families, q.id), a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail('確定ずみです。日時を変えるときは、日程表から移してください');
-      putReply(S, f, readReply(S, q, f.id), env.now); assign(S, env.now);
+      var f = must(S.families, q.id), a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail('決定ずみです。日時を変えるときは「ほかの時間に変える」から変えてください');
+      putReply(S, f, readReply(S, q, f.id), env.now);
     },
     inboxLink: function (S, q, env) {
       var x = must(S.inbox, q.id), f;
       if (q.family) f = must(S.families, q.family);
       else { f = { id: env.id(), name: x.name, grade: x.grade, email: '', token: env.token(), asked: env.now, told: '', seen: '', pin: '', alias: '', src: 'web' }; S.families.push(f); }
-      var a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail(f.name + 'さんは確定ずみです。日時を変えるときは、日程表から移してください');
+      var a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail(f.name + 'さんは決定ずみです。日時を変えるときは「ほかの時間に変える」から変えてください');
       if (x.email) f.email = x.email;
       f.pin = x.pin; f.alias = x.name;
-      putReply(S, f, { ok: x.ok, first: x.first, none: x.none, comment: x.comment }, x.at);
-      drop(S.inbox, function (i) { return i.id === x.id; }); assign(S, env.now);
+      putReply(S, f, { ok: x.ok, first: x.first, none: x.none, comment: x.comment, topic: x.topic }, x.at);
+      drop(S.inbox, function (i) { return i.id === x.id; });
     },
     inboxDrop: function (S, q) { drop(S.inbox, function (i) { return i.id === q.id; }); },
     testMail: function (S, q, env) { var m = email(q.to) || fail('送り先を入れてください'); if (env.quota() < 1) fail('今日送れるメールの数を超えました'); env.mail(m, '【テスト】' + line(S.settings.title, 100), '懇談会の日程調整アプリからのテストメールです。', S.settings.sender); },
@@ -352,13 +349,14 @@ var KD = (function () {
       S.settings.announced = S.settings.toldAll = '';
     }
   };
-  function unpinned(S, slotId) { S.assigns.forEach(function (a) { if (a.slot === slotId && a.status !== 'auto') fail((find(S.families, a.family) || {}).name + 'さんが決まっている枠です。先に、別の枠へ移してください'); }); }
+  function unpinned(S, slotId) { S.assigns.forEach(function (a) { if (a.slot === slotId && a.status !== 'auto') fail((find(S.families, a.family) || {}).name + 'さんが決まっている枠です。先に、日時を変えるか取り消してください'); }); }
 
   function init(S, env) {
     ['families', 'slots', 'replies', 'assigns', 'inbox', 'log'].forEach(function (k) { S[k] = S[k] || []; });
     S.settings = S.settings || {};
     Object.keys(DEFAULTS).forEach(function (k) { if (S.settings[k] == null || (S.settings[k] === '' && /^tpl/.test(k))) S.settings[k] = DEFAULTS[k]; });
     if (!S.settings.share) S.settings.share = env.token();
+    drop(S.assigns, function (a) { return a.status !== 'confirmed'; }); // 前の版の「仮」は使わない
     return S;
   }
   // 窓口。admin は、合言葉を確かめた後にだけ true にして渡すこと。
@@ -398,10 +396,6 @@ function ask(html, onOpen) {
   });
 }
 function byDay(slots) { var m = {}, o = []; slots.forEach(function (s) { if (!m[s.date]) { m[s.date] = []; o.push([s.date, m[s.date]]); } m[s.date].push(s); }); return o; }
-// 時間の一覧。1行に1つ、大きく出す。note(s) は時間の下に添える一言
-function pickHtml(slots, sel, note) {
-  return byDay(slots).map(function (d) { return '<h2>' + esc(KD.day(d[0])) + '</h2><div class="pick">' + d[1].map(function (s) { return '<button type="button" data-act="pick" data-id="' + esc(s.id) + '" aria-pressed="' + (sel.indexOf(s.id) >= 0) + '"><span>' + esc(s.start + ' 〜 ' + s.end) + (note && note(s) ? '<small>' + esc(note(s)) + '</small>' : '') + '</span></button>'; }).join('') + '</div>'; }).join('');
-}
 // Apps Script とのやりとり
 function remote(dep, extra) {
   return async function (q) {
@@ -411,10 +405,18 @@ function remote(dep, extra) {
     } catch (e) { return { ok: false, net: true, error: 'つながりませんでした。電波を確かめて、もう一度お試しください' }; }
   };
 }
+// 予約表。横に日、縦に時間。cell(s) は { t: 中身, c: クラス, act, on: 選択中か（null なら選ぶボタンではない）, label } を返す
+function gridHtml(slots, cell, none) {
+  var ds = byDay(slots), ts = [], len = {}; slots.forEach(function (s) { if (ts.indexOf(s.start) < 0) ts.push(s.start); len[(+s.end.slice(0, 2) * 60 + +s.end.slice(3)) - (+s.start.slice(0, 2) * 60 + +s.start.slice(3))] = 1; }); ts.sort();
+  var same = Object.keys(len), wd = '日月火水木金土';
+  return (same.length === 1 ? '<p class="sub">1回 ' + same[0] + '分です。</p>' : '') + (ds.length > 4 ? '<p class="sub">表は、横に動かせます。</p>' : '') + '<div class="gridw' + (ts.length > 12 ? ' tall' : '') + '" tabindex="0" role="region" aria-label="日にちと時間の表"><table class="grid"><thead><tr><th></th>' + ds.map(function (d) { var w = new Date(d[0] + 'T00:00:00Z').getUTCDay(); return '<th scope="col" class="w' + w + '">' + +d[0].slice(5, 7) + '/' + +d[0].slice(8) + '<br><small>' + wd[w] + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+    ts.map(function (t) { return '<tr><th scope="row">' + esc(t) + '</th>' + ds.map(function (d) { var s = d[1].find(function (x) { return x.start === t; }); if (!s) return '<td><i>' + none + '</i></td>'; var c = cell(s); return '<td><button type="button" data-act="' + c.act + '" data-id="' + esc(s.id) + '"' + (c.x ? ' data-x="' + esc(c.x) + '"' : '') + ' class="cell ' + (c.c || '') + '"' + (c.on == null ? '' : ' aria-pressed="' + c.on + '"') + ' aria-label="' + esc(KD.when(s) + (c.label ? ' ' + c.label : '')) + '">' + (c.t || '') + (same.length > 1 ? '<small>〜' + esc(s.end) + '</small>' : '') + '</button></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+function wishGrid(slots, sel) { return '<p class="key"><span><b class="o">○</b> 選べる</span><span><b class="v">✓</b> 選んだ</span><span><b>×</b> 選べない</span></p>' + gridHtml(slots, function (s) { return { act: 'pick', on: sel.indexOf(s.id) >= 0, c: 'wish' }; }, '×'); }
 // 保護者の画面。key = 家庭ごとの合言葉、または 'all-' ＋ 全員共通の合言葉
 function mountParent(root, api, key) {
   var pub = key.indexOf('all-') === 0, share = pub ? key.slice(4) : '', tok = pub ? '' : key, D = null, view = 'load', msg = '', busy = false;
-  var F = { ok: [], first: '', none: false, comment: '', email: '', name: '', grade: '', pin: '' }, mem = 'kondan-' + share;
+  var F = { ok: [], first: '', none: false, comment: '', topic: '', name: '', grade: '', pin: '' }, mem = 'kondan-' + share;
   function saved() { try { return JSON.parse(localStorage.getItem(mem)); } catch (e) { return null; } }
   function remember() { try { localStorage.setItem(mem, JSON.stringify({ name: F.name, pin: F.pin })); } catch (e) { } }
   async function call(d, q) { return api(Object.assign({ side: 'parent', 'do': d, t: tok || share }, q)); }
@@ -425,7 +427,7 @@ function mountParent(root, api, key) {
       D = r.data; go(D.told && D.closed ? 'look' : 'top'); return;
     }
     var g = await call('get'); if (!g.ok) return bad(g.error);
-    D = g.data; if (D.reply) { F.ok = D.reply.ok.filter(function (i) { return (D.slots || []).some(function (s) { return s.id === i; }); }); F.first = D.reply.first; F.none = !!D.reply.none; F.comment = D.reply.comment; }
+    D = g.data; if (D.reply) { F.ok = D.reply.ok.filter(function (i) { return (D.slots || []).some(function (s) { return s.id === i; }); }); F.first = D.reply.first; F.none = !!D.reply.none; F.comment = D.reply.comment; F.topic = D.reply.topic || ''; }
     go(D.confirmed ? 'final' : D.reply ? 'done' : 'time');
   }
   async function look(quiet) {
@@ -449,11 +451,11 @@ function mountParent(root, api, key) {
     look: function () { return '<h1>決まった日時を見る</h1>' + who(false) + err() + b('look', '見る', 'main') + (D.closed ? '<p class="sub">まだ回答していない方は、教室へ直接ご連絡ください。</p>' : '<div class="menu"><p class="sub">まだ回答していない方</p>' + b('who', '希望の時間を選ぶ') + '</div>'); },
     time: function () {
       if (D.closed) return '<h1>回答の受付は終わりました</h1><p>お手数ですが、教室へ直接ご連絡ください。</p>';
-      return '<h1>来られる時間を、<br>ぜんぶ押してください</h1><p>多く選んでいただくほど、決まりやすくなります。</p>' + err() + (D.slots.length ? pickHtml(D.slots, F.ok) : '<p>いま選べる時間がありません。</p>') + '<div class="menu">' + b('none', 'どの時間も来られない') + '</div><div class="foot">' + b('tocheck', F.ok.length ? F.ok.length + 'つ選びました。次へ' : '時間を選んでください', 'main') + '</div>';
+      return '<h1>来られる時間を、<br>ぜんぶ押してください</h1><p>多く選んでいただくほど、決まりやすくなります。ほかの方と希望が重なってもかまいません。</p>' + err() + (D.slots.length ? wishGrid(D.slots, F.ok) : '<p>いま選べる時間がありません。</p>') + '<div class="menu">' + b('none', 'どの時間も来られない') + '</div><div class="foot">' + b('tocheck', F.ok.length ? F.ok.length + 'つ選びました。次へ' : '時間を選んでください', 'main') + '</div>';
     },
     check: function () {
-      return '<h1>これで送りますか？</h1>' + (F.none ? '<p><b>どの時間も来られない</b></p><p>下に、ご都合のよい日や時間を書いてください。</p>' : '<ul>' + chosen().map(function (s) { return '<li><b>' + esc(KD.when(s)) + '</b></li>'; }).join('') + '</ul>' + (F.ok.length > 1 ? '<label><span>この中で、いちばんよい時間</span><select id="p-first"><option value="">どれでもよい</option>' + chosen().map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === F.first ? ' selected' : '') + '>' + esc(KD.when(s)) + '</option>'; }).join('') + '</select></label>' : '')) +
-        '<label><span>教室に伝えたいこと（なくてもかまいません）</span><textarea id="p-comment" maxlength="500">' + esc(F.comment) + '</textarea></label>' + (D.hasEmail ? '' : '<label><span>メールアドレス（なくてもかまいません）</span><input id="p-email" type="email" autocomplete="email" value="' + esc(F.email) + '"><small class="sub">決まった日時が、メールでも届きます。</small></label>') + err() + b('send', '送る', 'main') + b('back', '時間を選び直す');
+      return '<h1>これで送りますか？</h1>' + (F.none ? '<p><b>どの時間も来られない</b></p><p>下の「日程について」に、ご都合のよい日や時間を書いてください。</p>' : '<ul>' + chosen().map(function (s) { return '<li><b>' + esc(KD.when(s)) + '</b></li>'; }).join('') + '</ul>' + (F.ok.length > 1 ? '<label><span>この中で、いちばんよい時間</span><select id="p-first"><option value="">どれでもよい</option>' + chosen().map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === F.first ? ' selected' : '') + '>' + esc(KD.when(s)) + '</option>'; }).join('') + '</select></label>' : '')) +
+        '<label><span>日程について（その他のご希望）</span><textarea id="p-comment" maxlength="500">' + esc(F.comment) + '</textarea><small class="sub">書かなくてもかまいません。</small></label><label><span>懇談会でお話ししたいこと</span><textarea id="p-topic" maxlength="500">' + esc(F.topic) + '</textarea><small class="sub">書かなくてもかまいません。</small></label>' + err() + b('send', '送る', 'main') + b('back', '時間を選び直す');
     },
     done: function () { return '<h1>受け付けました</h1><p>ありがとうございます。日時が決まったら、教室からお知らせします。</p>' + (F.ok.length && D.slots ? '<h2>選んだ時間</h2><ul>' + chosen().map(function (s) { return '<li><b>' + esc(KD.when(s)) + '</b>' + (s.id === F.first ? '<br>いちばんよい時間' : '') + '</li>'; }).join('') + '</ul>' : '') + (D.closed ? '' : b('edit', '回答を直す')); },
     final: function () { return '<h1>日時が決まりました</h1><div class="final"><b>' + esc(D.confirmed).replace(' ', '<br>') + '</b>' + (D.place ? '場所：' + esc(D.place) : '') + '</div>' + (D.seen ? '<p><b>ご確認ありがとうございました。</b>当日お待ちしております。</p>' : '<p>ご覧になったら、下を押してください。</p>' + b('seen', '確認しました', 'main')) + '<p class="sub">来られなくなったときは、教室へ直接お知らせください。</p>'; }
@@ -473,7 +475,7 @@ function mountParent(root, api, key) {
     if (a === 'look') await look();
     if (a === 'seen') { r = await call('seen', { when: D.confirmed }); if (r.ok) D.seen = true; else { toast(r.error); await open(); } }
     if (a === 'send') {
-      r = await call(tok ? 'reply' : 'pubReply', { ok: F.ok, first: F.first, none: F.none, comment: F.comment, email: F.email, name: F.name, grade: F.grade, pin: F.pin });
+      r = await call(tok ? 'reply' : 'pubReply', { ok: F.ok, first: F.first, none: F.none, comment: F.comment, topic: F.topic, name: F.name, grade: F.grade, pin: F.pin });
       if (r.ok) { if (tok) await open(); else { remember(); if (!(await look(true))) go('done'); } }
       else {
         msg = r.error;

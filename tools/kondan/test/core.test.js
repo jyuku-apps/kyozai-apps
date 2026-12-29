@@ -26,32 +26,37 @@ const P=(d,q)=>run(S,e,{side:'parent',do:d,...q},false);const [a,b,m,d]=S.famili
 assert(!run(S,e,{side:'admin',do:'state'},false).ok);assert(!P('constructor',{}).ok);assert(!P('get',{t:'zzz'}).ok);assert(!P('get',{t:''}).ok);
 assert.equal(P('get',{t:a.token}).data.slots.length,4);assert(!JSON.stringify(P('get',{t:a.token})).includes('B太'));
 assert(!P('reply',{t:a.token,ok:[]}).ok);
-assert(P('reply',{t:a.token,ok:[s[0],s[1]],first:s[0]}).ok);e.now+=1000;assert(P('reply',{t:b.token,ok:[s[0]]}).ok);nodup(S);
-assert.equal(S.assigns.find(x=>x.family===b.id).slot,s[0]);assert.equal(S.assigns.find(x=>x.family===a.id).slot,s[1]);
+assert(P('reply',{t:a.token,ok:[s[0],s[1]],first:s[0],topic:'進路'}).ok);e.now+=1000;
+// 希望が重なっても受け付ける。自動では決めない
+assert(P('get',{t:b.token}).data.slots.some(x=>x.id===s[0]));assert(P('reply',{t:b.token,ok:[s[0]]}).ok);assert.equal(S.assigns.length,0);assert.equal(P('get',{t:a.token}).data.reply.topic,'進路');
+{const T={slots:[{id:'x'}],replies:[{family:'早',at:1,ok:'x y'},{family:'枠1つ',at:2,ok:'x'}],assigns:[]};KD.assign(T,1);assert.equal(T.assigns.length,1);
+ const T2={slots:[{id:'x'},{id:'y',closed:0},{id:'z'}],replies:[{family:'p',at:1,ok:'x y'},{family:'q',at:2,ok:'x'},{family:'r',at:3,ok:'y'},{family:'u',at:0,ok:'x y'}],assigns:[]};KD.assign(T2,1);assert.deepEqual(T2.assigns.map(x=>x.family).sort(),['q','r'])}
 assert(P('reply',{t:m.token,ok:[s[2]],comment:'=IMPORTXML("x")'}).ok);
-// 確定：見ていたものと違えば確定しない／送信失敗は残る
-r=A(S,e,'confirm',{link:L,mail:1,list:[{family:a.id,slot:s[0]}]});assert(r.res[0].changed);assert.equal(S.assigns.find(x=>x.family===a.id).status,'auto');
-r=A(S,e,'confirm',{link:L,mail:1,list:[{family:a.id,slot:s[1]},{family:m.id,slot:s[2]},{family:b.id,slot:s[0]}]});
-assert.deepEqual(r.res.map(x=>x.ok),[true,false,false]);{const F=S.families;assert(F[0].told&&!F[2].told&&!F[1].told)};assert.equal(e.sent.length,1);assert(e.sent[0][2].includes('1月20日（水） 16:15〜16:30'),e.sent[0][2]);
+// 決定：希望していない枠・見ている間の変化・先に決まった枠は止める
+const X=(d,q)=>run(S,e,{side:'admin',do:d,...q});
+assert(!X('decide',{family:b.id,slot:s[1],wish:true}).ok);assert(!X('decide',{family:a.id,slot:s[1],from:s[0],wish:true}).ok);
+for(const [f,k] of [[a,1],[b,0],[m,2]])A(S,e,'decide',{family:f.id,slot:s[k],from:'',wish:true});nodup(S);
+r=X('decide',{family:d.id,slot:s[0],from:''});assert(/先にB太さん/.test(r.error),r.error);
+A(S,e,'undecide',{family:m.id});assert.equal(S.assigns.length,2);assert(P('get',{t:m.token}).data.slots.some(x=>x.id===s[2]));A(S,e,'decide',{family:m.id,slot:s[2],from:'',wish:true});
+r=A(S,e,'send',{ids:[a.id,m.id,b.id],kind:'confirm',link:L});assert.deepEqual(r.res.map(x=>x.ok),[true,false,false]);assert.equal(e.sent.length,1);assert(e.sent[0][2].includes('1月20日（水） 16:15〜16:30'),e.sent[0][2]);
 assert(P('get',{t:a.token}).data.confirmed);assert(!P('reply',{t:a.token,ok:[s[3]]}).ok);
 assert.deepEqual(P('get',{t:d.token}).data.slots.map(x=>x.id),[s[3]]);assert(!P('reply',{t:d.token,ok:[s[0]]}).ok);
 // 確定した枠には入れられない・止められない・消せない
-for(const q of [['place',{family:d.id,slot:s[0]}],['closeSlot',{id:s[0],closed:1}],['delSlots',{ids:[s[3],s[0]]}]])assert(!run(S,e,{side:'admin',do:q[0],...q[1]}).ok);assert.equal(S.slots.length,4);
-A(S,e,'place',{family:a.id,slot:s[3]});assert.equal(S.assigns.find(x=>x.family===a.id).status,'fixed');assert(!S.families[0].told);nodup(S);
+for(const q of [['decide',{family:d.id,slot:s[0]}],['place',{}],['confirm',{}],['closeSlot',{id:s[0],closed:1}],['delSlots',{ids:[s[3],s[0]]}]])assert(!run(S,e,{side:'admin',do:q[0],...q[1]}).ok);assert.equal(S.slots.length,4);
+A(S,e,'decide',{family:a.id,slot:s[3],from:s[1]});assert.equal(S.assigns.find(x=>x.family===a.id).slot,s[3]);assert(!S.families[0].told);nodup(S);
 // 確認しました
-A(S,e,'confirm',{link:L,list:[{family:a.id,slot:s[3]}]});let g=P('get',{t:a.token}).data;assert(!g.seen);assert(!P('seen',{t:a.token,when:'x'}).ok);assert(P('seen',{t:a.token,when:g.confirmed}).ok);assert(S.families[0].seen);
+let g=P('get',{t:a.token}).data;assert(!g.seen);assert(!P('seen',{t:a.token,when:'x'}).ok);assert(P('seen',{t:a.token,when:g.confirmed}).ok);assert(S.families[0].seen);
 // 共通リンク
 const share=S.settings.share,Q=(name,o)=>P('pubReply',{t:share,name,pin:'1234',ok:[s[1]],...o});
 assert(!Q('D',{pin:'12'}).ok);assert(Q('Ｄ',{pin:'１２３４'}).ok);assert.equal(S.replies.filter(x=>x.family===d.id).length,1);
 assert.equal(P('look',{t:share,name:'D',pin:'1234'}).data.t,S.families[3].token);assert(!P('look',{t:share,name:'D',pin:'9999'}).ok);
 assert(Q('D',{pin:'5555'}).ok);assert.equal(S.inbox.length,1);assert(!P('look',{t:share,name:'A子',pin:''}).ok);
-assert(Q('知らない',{email:'q@x.jp'}).ok);assert(Q('知らない').ok);assert.equal(S.inbox.length,2);assert(P('look',{t:share,name:'知らない',pin:'1234'}).data.pending);
+assert(Q('知らない',{topic:'相談'}).ok);assert(Q('知らない').ok);assert.equal(S.inbox.length,2);assert(P('look',{t:share,name:'知らない',pin:'1234'}).data.pending);
 A(S,e,'inboxLink',{id:S.inbox[1].id});assert.equal(S.families.length,5);assert(P('look',{t:share,name:'知らない',pin:'1234'}).data.t);A(S,e,'inboxDrop',{id:S.inbox[0].id});nodup(S);
 for(let i=0;i<12;i++)g=P('look',{t:share,name:'B太',pin:String(1000+i)});assert(/しばらく/.test(g.error));
-assert(!P('reply',{t:d.token,ok:[s[1]],email:'a@x.jp,b@x.jp'}).ok);
 e.now=Date.UTC(2027,0,12,14,59);assert(P('reply',{t:d.token,ok:[s[1]]}).ok);e.now=Date.UTC(2027,0,12,15,0);assert(!P('reply',{t:d.token,ok:[s[1]]}).ok);
 A(S,e,'newEvent',{title:'春'});assert.equal(S.slots.length,0);assert.equal(S.families.length,5);
 {const S2={},e2=mk();A(S2,e2,'addSlots',{dates:['2027-01-20'],from:'16:00',to:'17:00',len:15});
- for(const n of['あ','い','あ'])assert(KD.handle(S2,{side:'parent',do:'pubReply',t:S2.settings.share,name:n,pin:n+'1'===''?'':'1111',ok:[S2.slots[0].id]},e2,false).ok);assert.equal(S2.families.length,2);assert.equal(S2.assigns.length,1);assert.equal(S2.inbox.length,1)}
+ for(const n of['あ','い','あ'])assert(KD.handle(S2,{side:'parent',do:'pubReply',t:S2.settings.share,name:n,pin:n+'1'===''?'':'1111',ok:[S2.slots[0].id]},e2,false).ok);assert.equal(S2.families.length,2);assert.equal(S2.assigns.length,0);assert.equal(S2.inbox.length,1)}
 console.log('OK 一連の流れ・権限・締切・送信失敗');
 {const S={slots:[],replies:[],assigns:[]};for(let i=0;i<300;i++)S.slots.push({id:'s'+i});for(let i=0;i<200;i++)S.replies.push({family:'f'+i,at:i,ok:S.slots.filter(()=>R(3)==0).map(x=>x.id).join(' '),first:''});const t=Date.now();KD.assign(S,1);nodup(S);console.log('200家庭×300枠',Date.now()-t,'ms',S.assigns.length)}

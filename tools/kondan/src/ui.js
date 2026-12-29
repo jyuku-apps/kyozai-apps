@@ -18,10 +18,6 @@ function ask(html, onOpen) {
   });
 }
 function byDay(slots) { var m = {}, o = []; slots.forEach(function (s) { if (!m[s.date]) { m[s.date] = []; o.push([s.date, m[s.date]]); } m[s.date].push(s); }); return o; }
-// 時間の一覧。1行に1つ、大きく出す。note(s) は時間の下に添える一言
-function pickHtml(slots, sel, note) {
-  return byDay(slots).map(function (d) { return '<h2>' + esc(KD.day(d[0])) + '</h2><div class="pick">' + d[1].map(function (s) { return '<button type="button" data-act="pick" data-id="' + esc(s.id) + '" aria-pressed="' + (sel.indexOf(s.id) >= 0) + '"><span>' + esc(s.start + ' 〜 ' + s.end) + (note && note(s) ? '<small>' + esc(note(s)) + '</small>' : '') + '</span></button>'; }).join('') + '</div>'; }).join('');
-}
 // Apps Script とのやりとり
 function remote(dep, extra) {
   return async function (q) {
@@ -31,3 +27,11 @@ function remote(dep, extra) {
     } catch (e) { return { ok: false, net: true, error: 'つながりませんでした。電波を確かめて、もう一度お試しください' }; }
   };
 }
+// 予約表。横に日、縦に時間。cell(s) は { t: 中身, c: クラス, act, on: 選択中か（null なら選ぶボタンではない）, label } を返す
+function gridHtml(slots, cell, none) {
+  var ds = byDay(slots), ts = [], len = {}; slots.forEach(function (s) { if (ts.indexOf(s.start) < 0) ts.push(s.start); len[(+s.end.slice(0, 2) * 60 + +s.end.slice(3)) - (+s.start.slice(0, 2) * 60 + +s.start.slice(3))] = 1; }); ts.sort();
+  var same = Object.keys(len), wd = '日月火水木金土';
+  return (same.length === 1 ? '<p class="sub">1回 ' + same[0] + '分です。</p>' : '') + (ds.length > 4 ? '<p class="sub">表は、横に動かせます。</p>' : '') + '<div class="gridw' + (ts.length > 12 ? ' tall' : '') + '" tabindex="0" role="region" aria-label="日にちと時間の表"><table class="grid"><thead><tr><th></th>' + ds.map(function (d) { var w = new Date(d[0] + 'T00:00:00Z').getUTCDay(); return '<th scope="col" class="w' + w + '">' + +d[0].slice(5, 7) + '/' + +d[0].slice(8) + '<br><small>' + wd[w] + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+    ts.map(function (t) { return '<tr><th scope="row">' + esc(t) + '</th>' + ds.map(function (d) { var s = d[1].find(function (x) { return x.start === t; }); if (!s) return '<td><i>' + none + '</i></td>'; var c = cell(s); return '<td><button type="button" data-act="' + c.act + '" data-id="' + esc(s.id) + '"' + (c.x ? ' data-x="' + esc(c.x) + '"' : '') + ' class="cell ' + (c.c || '') + '"' + (c.on == null ? '' : ' aria-pressed="' + c.on + '"') + ' aria-label="' + esc(KD.when(s) + (c.label ? ' ' + c.label : '')) + '">' + (c.t || '') + (same.length > 1 ? '<small>〜' + esc(s.end) + '</small>' : '') + '</button></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+function wishGrid(slots, sel) { return '<p class="key"><span><b class="o">○</b> 選べる</span><span><b class="v">✓</b> 選んだ</span><span><b>×</b> 選べない</span></p>' + gridHtml(slots, function (s) { return { act: 'pick', on: sel.indexOf(s.id) >= 0, c: 'wish' }; }, '×'); }

@@ -62,15 +62,16 @@ var KD = (function () {
     return out;
   }
 
-  // 仮の割り当てを作り直す。確定ずみ・手で決めた分は動かさない。
-  // 優先順：①決まる家庭の数を最大に ②「いちばん都合がよい」時間に入る家庭を多く ③先に答えた家庭を優先
+  // だれをどの枠に入れると全員が入るかを試しに計算する（決めるのは人。画面で「入れなくなる家庭」を知らせるために使う）
+  // 優先順：①決まる家庭の数を最大に ②「いちばんよい」時間に入る家庭を多く ③来られる枠が少ない家庭 ④先に答えた家庭
   function assign(S, now) {
     drop(S.assigns, function (a) { return a.status === 'auto'; });
     var taken = {}, placed = {};
     S.assigns.forEach(function (a) { taken[a.slot] = 1; placed[a.family] = 1; });
     var slots = S.slots.filter(function (s) { return !s.closed && !taken[s.id]; });
     var rs = S.replies.filter(function (r) { return !placed[r.family] && r.ok; });
-    rs.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+    var left = {}; rs.forEach(function (r) { var ok = oks(r); left[r.family] = slots.filter(function (s) { return ok.indexOf(s.id) >= 0; }).length; });
+    rs.sort(function (a, b) { return left[a.family] - left[b.family] || (a.at < b.at ? -1 : a.at > b.at ? 1 : 0); });
     var n = rs.length; if (!n) return;
     var NG = 1e12, NONE = 1e9;
     var c = rs.map(function (r, i) {
@@ -134,7 +135,7 @@ var KD = (function () {
     var none = !!q.none;
     if (!ok.length && !none) fail('来られる時間を1つ以上選んでください');
     if (none) ok = [];
-    return { ok: ok.join(' '), first: ok.indexOf(q.first) >= 0 ? q.first : '', none: none ? 1 : 0, comment: str(q.comment, 500) };
+    return { ok: ok.join(' '), first: ok.indexOf(q.first) >= 0 ? q.first : '', none: none ? 1 : 0, comment: str(q.comment, 500), topic: str(q.topic, 500) };
   }
   function putReply(S, f, r, now) {
     drop(S.replies, function (x) { return x.family === f.id; });
@@ -146,19 +147,17 @@ var KD = (function () {
   var PARENT = {
     get: function (S, q, env) {
       var f = famByToken(S, q.t), a = byFam(S.assigns, f.id), r = byFam(S.replies, f.id), out = head(S, env.now);
-      out.name = f.name; out.hasEmail = !!f.email;
+      out.name = f.name;
       if (a && a.status === 'confirmed') { out.confirmed = when(find(S.slots, a.slot)); out.seen = !!f.seen; return out; }
       out.slots = openList(S, f.id, env.now);
-      if (r) out.reply = { ok: oks(r), first: r.first, none: r.none, comment: r.comment };
+      if (r) out.reply = { ok: oks(r), first: r.first, none: r.none, comment: r.comment, topic: r.topic || '' };
       return out;
     },
     reply: function (S, q, env) {
       var f = famByToken(S, q.t), a = byFam(S.assigns, f.id);
       if (a && a.status === 'confirmed') fail('日時はすでに決まっています。変更は、教室へ直接ご連絡ください');
       if (closed(S, env.now)) fail('回答の締切を過ぎています。教室へ直接ご連絡ください');
-      var m = email(q.email), r = readReply(S, q, f.id);
-      if (m) f.email = m;
-      putReply(S, f, r, env.now); assign(S, env.now); return { done: true };
+      putReply(S, f, readReply(S, q, f.id), env.now); return { done: true };
     },
     seen: function (S, q, env) { var f = famByToken(S, q.t), a = byFam(S.assigns, f.id); if (!a || a.status !== 'confirmed') fail('日時が変わりました。画面を開き直してください'); if (when(find(S.slots, a.slot)) !== q.when) fail('日時が変わりました。画面を開き直してください'); if (!f.seen) f.seen = env.now; },
     // 全員共通のリンクから、名前と電話番号の下4桁で自分の回答・決まった日時を見る
@@ -178,7 +177,7 @@ var KD = (function () {
       if (closed(S, env.now)) fail('回答の締切を過ぎています。教室へ直接ご連絡ください');
       var name = line(q.name, 60) || fail('お子さまのお名前を入れてください');
       if (S.inbox.length >= 300) fail('受付が混み合っています。教室へ直接ご連絡ください');
-      var m = email(q.email), r = readReply(S, q, '');
+      var r = readReply(S, q, '');
       var pin = pinOf(q.pin), hit = S.families.filter(function (f) { return norm(f.name) === norm(name) || norm(f.alias) === norm(name); }), f = hit[0];
       // 名簿を使っていないときは、答えた人をそのまま名簿に加える
       if (!f && !S.families.some(function (x) { return x.src !== 'web'; })) {
@@ -186,13 +185,12 @@ var KD = (function () {
         S.families.push(f); hit = [f];
       }
       // 名簿と1件だけ一致し、まだ回答のない家庭だけ自動でつなぐ。ほかは塾で確認する（返す内容は同じにして、名簿にあるかどうかを外から分からなくする）
-      if (hit.length === 1 && !byFam(S.replies, f.id) && !byFam(S.assigns, f.id) && !(m && f.email && f.email !== m)) {
-        if (m) f.email = m;
+      if (hit.length === 1 && !byFam(S.replies, f.id) && !byFam(S.assigns, f.id)) {
         f.pin = pin; f.alias = name;
-        putReply(S, f, r, env.now); assign(S, env.now);
+        putReply(S, f, r, env.now);
       } else {
         drop(S.inbox, function (x) { return x.pin === pin && norm(x.name) === norm(name); }); // 同じ人の送り直しは新しいほうだけ残す
-        r.id = env.id(); r.at = env.now; r.name = name; r.grade = line(q.grade, 20); r.email = m; r.pin = pin; S.inbox.push(r);
+        r.id = env.id(); r.at = env.now; r.name = name; r.grade = line(q.grade, 20); r.email = ''; r.pin = pin; S.inbox.push(r);
       }
       return { done: true };
     }
@@ -227,7 +225,7 @@ var KD = (function () {
       return { added: n, dup: dup };
     },
     saveFamily: function (S, q) { var f = must(S.families, q.id), name = line(q.name, 60) || fail('名前を入れてください'), m = email(q.email); f.name = name; f.grade = line(q.grade, 20); f.email = m; },
-    delFamily: function (S, q, env) { must(S.families, q.id); var fn = function (x) { return x.family === q.id; }; drop(S.families, function (f) { return f.id === q.id; }); drop(S.replies, fn); drop(S.assigns, fn); assign(S, env.now); },
+    delFamily: function (S, q, env) { must(S.families, q.id); var fn = function (x) { return x.family === q.id; }; drop(S.families, function (f) { return f.id === q.id; }); drop(S.replies, fn); drop(S.assigns, fn); },
     addSlots: function (S, q, env) {
       var L = +q.len, G = +q.gap || 0, a = mins(q.from), b = mins(q.to), ba = q.bfrom ? mins(q.bfrom) : null, bb = q.bto ? mins(q.bto) : null, n = 0, skip = 0;
       if (!(L >= 5 && L <= 180) || !(G >= 0 && G <= 120)) fail('1回の時間と間の時間を確かめてください');
@@ -246,37 +244,29 @@ var KD = (function () {
       });
       if (S.slots.length > 600) fail('枠が多すぎます（600まで）');
       if (!n && !skip) fail('その時間の中に、1つも枠が入りません');
-      sortSlots(S); assign(S, env.now); return { added: n, skip: skip };
+      sortSlots(S); return { added: n, skip: skip };
     },
-    closeSlot: function (S, q, env) { var s = must(S.slots, q.id); if (q.closed) unpinned(S, s.id); s.closed = q.closed ? 1 : 0; assign(S, env.now); },
+    closeSlot: function (S, q, env) { var s = must(S.slots, q.id); if (q.closed) unpinned(S, s.id); s.closed = q.closed ? 1 : 0; },
     delSlots: function (S, q, env) {
       var ids = q.ids || []; ids.forEach(function (id) { unpinned(S, id); });
       drop(S.slots, function (s) { return ids.indexOf(s.id) >= 0; });
       S.replies.concat(S.inbox).forEach(function (r) { r.ok = oks(r).filter(function (i) { return ids.indexOf(i) < 0; }).join(' '); if (ids.indexOf(r.first) >= 0) r.first = ''; });
-      assign(S, env.now);
     },
-    place: function (S, q, env) {
-      var f = must(S.families, q.family), cur = byFam(S.assigns, f.id);
-      if (q.slot) {
-        var s = must(S.slots, q.slot); if (s.closed) fail('その枠は止めてあります');
-        if (cur && cur.slot === s.id && cur.status !== 'auto') return;
-        unpinned(S, s.id);
-      }
-      drop(S.assigns, function (a) { return a.family === f.id || (q.slot && a.slot === q.slot); });
-      if (q.slot) S.assigns.push({ family: f.id, slot: q.slot, status: 'fixed', at: env.now });
-      f.told = f.seen = ''; assign(S, env.now);
+    // 枠に家庭を入れて決定する。from = 画面で見ていた、その家庭の今の枠。wish = 希望した枠として決めるとき true
+    decide: function (S, q, env) {
+      var f = must(S.families, q.family), s = must(S.slots, q.slot), cur = byFam(S.assigns, f.id), r = byFam(S.replies, f.id);
+      if (s.closed) fail('その時間は、使わないことにしてあります');
+      S.assigns.forEach(function (a) { if (a.slot === s.id && a.family !== f.id) fail('その時間は、先に' + (find(S.families, a.family) || {}).name + 'さんに決まりました'); });
+      if ((cur ? cur.slot : '') !== (q.from || '')) fail(f.name + 'さんの日時が、見ている間に変わりました。もう一度確かめてください');
+      if (q.wish && oks(r).indexOf(s.id) < 0) fail(f.name + 'さんの希望が、見ている間に変わりました。もう一度確かめてください');
+      if (cur && cur.slot === s.id) return;
+      drop(S.assigns, function (a) { return a.family === f.id; });
+      S.assigns.push({ family: f.id, slot: s.id, status: 'confirmed', at: env.now }); f.told = f.seen = '';
+      log(S, env, f, 'confirm', cur ? '変更' : '決定', when(s));
     },
-    confirm: function (S, q, env) {
-      var link = linkBase(q), res = [];
-      (q.list || []).forEach(function (x) {
-        var f = find(S.families, x.family), a = f && byFam(S.assigns, f.id);
-        if (!a || a.slot !== x.slot) { res.push({ id: x.family, ok: false, changed: true, why: '見ている間に日時が変わったので、確定していません' }); return; }
-        if (a.status === 'confirmed') return;
-        a.status = 'confirmed'; a.at = env.now; f.told = f.seen = '';
-        log(S, env, f, 'confirm', '確定', when(find(S.slots, a.slot)));
-        if (q.mail) res.push(mailTo(S, env, f, 'confirm', link));
-      });
-      assign(S, env.now); return { res: res };
+    undecide: function (S, q, env) {
+      var f = must(S.families, q.family), a = byFam(S.assigns, f.id); if (!a) return;
+      drop(S.assigns, function (x) { return x.family === f.id; }); f.told = f.seen = ''; log(S, env, f, 'confirm', '取り消し', when(find(S.slots, a.slot)));
     },
     send: function (S, q, env) { var link = linkBase(q); return { res: (q.ids || []).map(function (id) { return mailTo(S, env, must(S.families, id), q.kind, link); }) }; },
     mark: function (S, q, env) { var f = must(S.families, q.id); if (q.kind === 'confirm') { var a = byFam(S.assigns, f.id); if (!a || a.status !== 'confirmed') fail('まだ確定していません'); } if (q.kind === 'confirm') f.seen = q.undo ? '' : env.now; else f.asked = q.undo ? '' : env.now; log(S, env, f, q.kind, '手で記録', q.undo ? '取り消した' : '伝えたことにした'); },
@@ -285,18 +275,18 @@ var KD = (function () {
       S.settings[k] = q.undo ? '' : env.now; log(S, env, null, q.kind, 'LINE（全員）', q.undo ? '取り消した' : '送ったことにした');
     },
     reply: function (S, q, env) {
-      var f = must(S.families, q.id), a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail('確定ずみです。日時を変えるときは、日程表から移してください');
-      putReply(S, f, readReply(S, q, f.id), env.now); assign(S, env.now);
+      var f = must(S.families, q.id), a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail('決定ずみです。日時を変えるときは「ほかの時間に変える」から変えてください');
+      putReply(S, f, readReply(S, q, f.id), env.now);
     },
     inboxLink: function (S, q, env) {
       var x = must(S.inbox, q.id), f;
       if (q.family) f = must(S.families, q.family);
       else { f = { id: env.id(), name: x.name, grade: x.grade, email: '', token: env.token(), asked: env.now, told: '', seen: '', pin: '', alias: '', src: 'web' }; S.families.push(f); }
-      var a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail(f.name + 'さんは確定ずみです。日時を変えるときは、日程表から移してください');
+      var a = byFam(S.assigns, f.id); if (a && a.status === 'confirmed') fail(f.name + 'さんは決定ずみです。日時を変えるときは「ほかの時間に変える」から変えてください');
       if (x.email) f.email = x.email;
       f.pin = x.pin; f.alias = x.name;
-      putReply(S, f, { ok: x.ok, first: x.first, none: x.none, comment: x.comment }, x.at);
-      drop(S.inbox, function (i) { return i.id === x.id; }); assign(S, env.now);
+      putReply(S, f, { ok: x.ok, first: x.first, none: x.none, comment: x.comment, topic: x.topic }, x.at);
+      drop(S.inbox, function (i) { return i.id === x.id; });
     },
     inboxDrop: function (S, q) { drop(S.inbox, function (i) { return i.id === q.id; }); },
     testMail: function (S, q, env) { var m = email(q.to) || fail('送り先を入れてください'); if (env.quota() < 1) fail('今日送れるメールの数を超えました'); env.mail(m, '【テスト】' + line(S.settings.title, 100), '懇談会の日程調整アプリからのテストメールです。', S.settings.sender); },
@@ -308,13 +298,14 @@ var KD = (function () {
       S.settings.announced = S.settings.toldAll = '';
     }
   };
-  function unpinned(S, slotId) { S.assigns.forEach(function (a) { if (a.slot === slotId && a.status !== 'auto') fail((find(S.families, a.family) || {}).name + 'さんが決まっている枠です。先に、別の枠へ移してください'); }); }
+  function unpinned(S, slotId) { S.assigns.forEach(function (a) { if (a.slot === slotId && a.status !== 'auto') fail((find(S.families, a.family) || {}).name + 'さんが決まっている枠です。先に、日時を変えるか取り消してください'); }); }
 
   function init(S, env) {
     ['families', 'slots', 'replies', 'assigns', 'inbox', 'log'].forEach(function (k) { S[k] = S[k] || []; });
     S.settings = S.settings || {};
     Object.keys(DEFAULTS).forEach(function (k) { if (S.settings[k] == null || (S.settings[k] === '' && /^tpl/.test(k))) S.settings[k] = DEFAULTS[k]; });
     if (!S.settings.share) S.settings.share = env.token();
+    drop(S.assigns, function (a) { return a.status !== 'confirmed'; }); // 前の版の「仮」は使わない
     return S;
   }
   // 窓口。admin は、合言葉を確かめた後にだけ true にして渡すこと。
@@ -338,9 +329,9 @@ var TABS = {
   settings: ['設定', ['key', 'value']],
   families: ['名簿', ['id', 'name', 'grade', 'email', 'token', 'asked', 'told', 'seen', 'pin', 'alias', 'src']],
   slots: ['枠', ['id', 'date', 'start', 'end', 'closed']],
-  replies: ['回答', ['family', 'at', 'ok', 'first', 'none', 'comment']],
+  replies: ['回答', ['family', 'at', 'ok', 'first', 'none', 'comment', 'topic']],
   assigns: ['割り当て', ['family', 'slot', 'status', 'at']],
-  inbox: ['確認待ち', ['id', 'at', 'name', 'grade', 'email', 'ok', 'first', 'none', 'comment', 'pin']],
+  inbox: ['確認待ち', ['id', 'at', 'name', 'grade', 'email', 'ok', 'first', 'none', 'comment', 'pin', 'topic']],
   log: ['送信の記録', ['at', 'name', 'kind', 'how', 'result']]
 };
 var NUMS = { closed: 1, none: 1, at: 1, asked: 1, told: 1, seen: 1 };
@@ -445,6 +436,7 @@ function table_(ss, name, rows) {
 function board_(S) {
   return S.slots.map(function (s) {
     var a = S.assigns.filter(function (x) { return x.slot === s.id; })[0], f = a && S.families.filter(function (x) { return x.id === a.family; })[0];
-    return [KD.when(s), f ? f.name : '', f ? f.grade : '', f ? (a.status === 'confirmed' ? '確定' : '仮') : s.closed ? '止めている' : '空き'];
+    var n = S.replies.filter(function (r) { return KD.oks(r).indexOf(s.id) >= 0 && !S.assigns.some(function (x) { return x.family === r.family; }); }).length;
+    return [KD.when(s), f ? f.name : '', f ? f.grade : '', f ? '決定' : s.closed ? '使わない' : n ? '希望' + n + '件' : '空き'];
   });
 }

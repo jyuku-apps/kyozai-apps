@@ -1,7 +1,7 @@
 // 保護者の画面。key = 家庭ごとの合言葉、または 'all-' ＋ 全員共通の合言葉
 function mountParent(root, api, key) {
   var pub = key.indexOf('all-') === 0, share = pub ? key.slice(4) : '', tok = pub ? '' : key, D = null, view = 'load', msg = '', busy = false;
-  var F = { ok: [], first: '', none: false, comment: '', email: '', name: '', grade: '', pin: '' }, mem = 'kondan-' + share;
+  var F = { ok: [], first: '', none: false, comment: '', topic: '', name: '', grade: '', pin: '' }, mem = 'kondan-' + share;
   function saved() { try { return JSON.parse(localStorage.getItem(mem)); } catch (e) { return null; } }
   function remember() { try { localStorage.setItem(mem, JSON.stringify({ name: F.name, pin: F.pin })); } catch (e) { } }
   async function call(d, q) { return api(Object.assign({ side: 'parent', 'do': d, t: tok || share }, q)); }
@@ -12,7 +12,7 @@ function mountParent(root, api, key) {
       D = r.data; go(D.told && D.closed ? 'look' : 'top'); return;
     }
     var g = await call('get'); if (!g.ok) return bad(g.error);
-    D = g.data; if (D.reply) { F.ok = D.reply.ok.filter(function (i) { return (D.slots || []).some(function (s) { return s.id === i; }); }); F.first = D.reply.first; F.none = !!D.reply.none; F.comment = D.reply.comment; }
+    D = g.data; if (D.reply) { F.ok = D.reply.ok.filter(function (i) { return (D.slots || []).some(function (s) { return s.id === i; }); }); F.first = D.reply.first; F.none = !!D.reply.none; F.comment = D.reply.comment; F.topic = D.reply.topic || ''; }
     go(D.confirmed ? 'final' : D.reply ? 'done' : 'time');
   }
   async function look(quiet) {
@@ -36,11 +36,11 @@ function mountParent(root, api, key) {
     look: function () { return '<h1>決まった日時を見る</h1>' + who(false) + err() + b('look', '見る', 'main') + (D.closed ? '<p class="sub">まだ回答していない方は、教室へ直接ご連絡ください。</p>' : '<div class="menu"><p class="sub">まだ回答していない方</p>' + b('who', '希望の時間を選ぶ') + '</div>'); },
     time: function () {
       if (D.closed) return '<h1>回答の受付は終わりました</h1><p>お手数ですが、教室へ直接ご連絡ください。</p>';
-      return '<h1>来られる時間を、<br>ぜんぶ押してください</h1><p>多く選んでいただくほど、決まりやすくなります。</p>' + err() + (D.slots.length ? pickHtml(D.slots, F.ok) : '<p>いま選べる時間がありません。</p>') + '<div class="menu">' + b('none', 'どの時間も来られない') + '</div><div class="foot">' + b('tocheck', F.ok.length ? F.ok.length + 'つ選びました。次へ' : '時間を選んでください', 'main') + '</div>';
+      return '<h1>来られる時間を、<br>ぜんぶ押してください</h1><p>多く選んでいただくほど、決まりやすくなります。ほかの方と希望が重なってもかまいません。</p>' + err() + (D.slots.length ? wishGrid(D.slots, F.ok) : '<p>いま選べる時間がありません。</p>') + '<div class="menu">' + b('none', 'どの時間も来られない') + '</div><div class="foot">' + b('tocheck', F.ok.length ? F.ok.length + 'つ選びました。次へ' : '時間を選んでください', 'main') + '</div>';
     },
     check: function () {
-      return '<h1>これで送りますか？</h1>' + (F.none ? '<p><b>どの時間も来られない</b></p><p>下に、ご都合のよい日や時間を書いてください。</p>' : '<ul>' + chosen().map(function (s) { return '<li><b>' + esc(KD.when(s)) + '</b></li>'; }).join('') + '</ul>' + (F.ok.length > 1 ? '<label><span>この中で、いちばんよい時間</span><select id="p-first"><option value="">どれでもよい</option>' + chosen().map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === F.first ? ' selected' : '') + '>' + esc(KD.when(s)) + '</option>'; }).join('') + '</select></label>' : '')) +
-        '<label><span>教室に伝えたいこと（なくてもかまいません）</span><textarea id="p-comment" maxlength="500">' + esc(F.comment) + '</textarea></label>' + (D.hasEmail ? '' : '<label><span>メールアドレス（なくてもかまいません）</span><input id="p-email" type="email" autocomplete="email" value="' + esc(F.email) + '"><small class="sub">決まった日時が、メールでも届きます。</small></label>') + err() + b('send', '送る', 'main') + b('back', '時間を選び直す');
+      return '<h1>これで送りますか？</h1>' + (F.none ? '<p><b>どの時間も来られない</b></p><p>下の「日程について」に、ご都合のよい日や時間を書いてください。</p>' : '<ul>' + chosen().map(function (s) { return '<li><b>' + esc(KD.when(s)) + '</b></li>'; }).join('') + '</ul>' + (F.ok.length > 1 ? '<label><span>この中で、いちばんよい時間</span><select id="p-first"><option value="">どれでもよい</option>' + chosen().map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === F.first ? ' selected' : '') + '>' + esc(KD.when(s)) + '</option>'; }).join('') + '</select></label>' : '')) +
+        '<label><span>日程について（その他のご希望）</span><textarea id="p-comment" maxlength="500">' + esc(F.comment) + '</textarea><small class="sub">書かなくてもかまいません。</small></label><label><span>懇談会でお話ししたいこと</span><textarea id="p-topic" maxlength="500">' + esc(F.topic) + '</textarea><small class="sub">書かなくてもかまいません。</small></label>' + err() + b('send', '送る', 'main') + b('back', '時間を選び直す');
     },
     done: function () { return '<h1>受け付けました</h1><p>ありがとうございます。日時が決まったら、教室からお知らせします。</p>' + (F.ok.length && D.slots ? '<h2>選んだ時間</h2><ul>' + chosen().map(function (s) { return '<li><b>' + esc(KD.when(s)) + '</b>' + (s.id === F.first ? '<br>いちばんよい時間' : '') + '</li>'; }).join('') + '</ul>' : '') + (D.closed ? '' : b('edit', '回答を直す')); },
     final: function () { return '<h1>日時が決まりました</h1><div class="final"><b>' + esc(D.confirmed).replace(' ', '<br>') + '</b>' + (D.place ? '場所：' + esc(D.place) : '') + '</div>' + (D.seen ? '<p><b>ご確認ありがとうございました。</b>当日お待ちしております。</p>' : '<p>ご覧になったら、下を押してください。</p>' + b('seen', '確認しました', 'main')) + '<p class="sub">来られなくなったときは、教室へ直接お知らせください。</p>'; }
@@ -60,7 +60,7 @@ function mountParent(root, api, key) {
     if (a === 'look') await look();
     if (a === 'seen') { r = await call('seen', { when: D.confirmed }); if (r.ok) D.seen = true; else { toast(r.error); await open(); } }
     if (a === 'send') {
-      r = await call(tok ? 'reply' : 'pubReply', { ok: F.ok, first: F.first, none: F.none, comment: F.comment, email: F.email, name: F.name, grade: F.grade, pin: F.pin });
+      r = await call(tok ? 'reply' : 'pubReply', { ok: F.ok, first: F.first, none: F.none, comment: F.comment, topic: F.topic, name: F.name, grade: F.grade, pin: F.pin });
       if (r.ok) { if (tok) await open(); else { remember(); if (!(await look(true))) go('done'); } }
       else {
         msg = r.error;

@@ -3,9 +3,9 @@ var TABS = {
   settings: ['設定', ['key', 'value']],
   families: ['名簿', ['id', 'name', 'grade', 'email', 'token', 'asked', 'told', 'seen', 'pin', 'alias', 'src']],
   slots: ['枠', ['id', 'date', 'start', 'end', 'closed']],
-  replies: ['回答', ['family', 'at', 'ok', 'first', 'none', 'comment']],
+  replies: ['回答', ['family', 'at', 'ok', 'first', 'none', 'comment', 'topic']],
   assigns: ['割り当て', ['family', 'slot', 'status', 'at']],
-  inbox: ['確認待ち', ['id', 'at', 'name', 'grade', 'email', 'ok', 'first', 'none', 'comment', 'pin']],
+  inbox: ['確認待ち', ['id', 'at', 'name', 'grade', 'email', 'ok', 'first', 'none', 'comment', 'pin', 'topic']],
   log: ['送信の記録', ['at', 'name', 'kind', 'how', 'result']]
 };
 var NUMS = { closed: 1, none: 1, at: 1, asked: 1, told: 1, seen: 1 };
@@ -110,6 +110,7 @@ function table_(ss, name, rows) {
 function board_(S) {
   return S.slots.map(function (s) {
     var a = S.assigns.filter(function (x) { return x.slot === s.id; })[0], f = a && S.families.filter(function (x) { return x.id === a.family; })[0];
-    return [KD.when(s), f ? f.name : '', f ? f.grade : '', f ? (a.status === 'confirmed' ? '確定' : '仮') : s.closed ? '止めている' : '空き'];
+    var n = S.replies.filter(function (r) { return KD.oks(r).indexOf(s.id) >= 0 && !S.assigns.some(function (x) { return x.family === r.family; }); }).length;
+    return [KD.when(s), f ? f.name : '', f ? f.grade : '', f ? '決定' : s.closed ? '使わない' : n ? '希望' + n + '件' : '空き'];
   });
 }
