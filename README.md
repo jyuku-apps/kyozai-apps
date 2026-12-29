@@ -30,10 +30,10 @@
 | benkyokku | ベンキョック 縦スワイプ学習（95812f39-369c-468d-acdd-6fbef0bae07e）。サーバーなしのデモモード（記録は端末に保存） |
 | juken-print | 受験プリント印刷アプリ（9a932ea6-5281-43d7-880b-f63fde278ce3）。ページ画像（pages/・thumbs/）も同じフォルダに置く。中身の元データとページ生成は別管理（画像を差しかえて更新） |
 
-## 懇談会の日程（apps/kondan・apps/kondan-renshu・kondan）
-- アーティファクトではなく、`tools/kondan/src/` を直して `python3 tools/kondan/src/build.py` で作る。**`apps/kondan/`・`apps/kondan-renshu/`・`kondan/` の index.html は手で直さない**
-- `apps/kondan/` … 塾の画面（本番用）。専用リンク（`#k-合言葉`）から開く。リンクはスプレッドシートのシート「開くリンク」にある。合言葉なしでは名簿と回答は取り出せない。iPhoneのホーム画面から直接開けるように、このページには manifest を付けない
+## 懇談会の日程（apps/kondan・apps/kondan-minami・apps/kondan-renshu・kondan）
+- アーティファクトではなく、`tools/kondan/src/` を直して `python3 tools/kondan/src/build.py` で作る。**`apps/kondan/`・`apps/kondan-minami/`・`apps/kondan-renshu/`・`kondan/` の index.html は手で直さない**
+- `apps/kondan/` … 植田教室の画面、`apps/kondan-minami/` … 南教室の画面（どちらも本番用）。教室ごとに別のスプレッドシートに保存する。スクリプトは同じもの。専用リンク（`#k-合言葉`）から開く。リンクはスプレッドシートのシート「開くリンク」にある。合言葉なしでは名簿と回答は取り出せない。iPhoneのホーム画面から直接開けるように、このページには manifest を付けない
 - `apps/kondan-renshu/` … 練習用のアプリ。だれでも使える。サーバーにはつながらず、閉じると消える
 - `kondan/` … 保護者の画面。LINEで送ったリンクからだけ開く。一覧へのリンクは置かない
-- データはGoogleスプレッドシート（Apps Script のコードは `tools/kondan/Code.gs.txt`）。つなぎ先は `tools/kondan/src/DEP.txt`（公開されてよいID）。**合言葉・名簿・回答はこのリポジトリに入れない**
-- 試験: `node tools/kondan/test/core.test.js`、`node tools/kondan/test/e2e.js`（Playwright。DEP=DEP-1_x で build したものを使う）
+- データはGoogleスプレッドシート（Apps Script のコードは `tools/kondan/Code.gs.txt`）。つなぎ先は `tools/kondan/src/DEP.txt`（1行に1教室。公開されてよいID）。**合言葉・名簿・回答はこのリポジトリに入れない**
+- 試験: `node tools/kondan/test/core.test.js`、`node tools/kondan/test/e2e.js`（Playwright。DEP="$(printf '植田 DEP-1_x\n南 DEP-2_x')" で build したものを使う）

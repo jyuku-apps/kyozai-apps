@@ -194,7 +194,7 @@ function mountAdmin(root, api, opt) {
   function draw() {
     if (!S) return; dirty = false; var t = top(), g1 = root.querySelector('.gridw'), gs = g1 && [g1.scrollLeft, g1.scrollTop];
     var open = Array.from(root.querySelectorAll('details')).map(function (d) { return d.open; }), same = root.dataset.p === t.p + t.x; root.dataset.p = t.p + t.x;
-    root.innerHTML = '<div class="kd"><div class="bar">' + (stack.length > 1 ? b('back', '◀ 戻る') : opt.home ? '<a href="' + opt.home + '">◀ 一覧</a>' : '') + '<b>' + esc(S.settings.title) + '</b></div><main>' + P[t.p](t) + '</main></div>';
+    root.innerHTML = '<div class="kd"><div class="bar">' + (stack.length > 1 ? b('back', '◀ 戻る') : opt.home ? '<a href="' + opt.home + '">◀ 一覧</a>' : '') + '<b>' + (opt.room ? esc(opt.room) + '<br>' : '') + esc(S.settings.title) + '</b></div><main>' + P[t.p](t) + '</main></div>';
     if (same && gs) { var g2 = root.querySelector('.gridw'); if (g2) { g2.scrollLeft = gs[0]; g2.scrollTop = gs[1]; } }
     if (same) root.querySelectorAll('details').forEach(function (d, i) { if (open[i]) d.open = true; });
   }
@@ -249,7 +249,7 @@ function mountAdmin(root, api, opt) {
       ds = a === 'addOne' ? [{ name: val('n-name'), grade: val('n-grade') }] : val('n-many').split('\n').map(function (l) { var p = l.split(/[\t,、，]/).map(function (z) { return z.trim(); }); return { name: p[0], grade: p[1] }; });
       r = await act('addFamilies', { list: ds }); if (r) { toast(r.added ? r.added + '人を加えました' + (r.dup.length ? '（' + r.dup.length + '人は、もう名簿にあります）' : '') : 'もう名簿にあります'); if (a === 'addMany') back(); } return;
     }
-    if (a === 'newEvent') { if (await sure('次の懇談会を始めますか？', 'いまの日程と回答が空になり、保護者に送ったリンクは使えなくなります。', '始める', 1)) { r = await act('newEvent', {}); if (r) { newGen(); home(); toast('新しく始めました'); } } }
+    if (a === 'newEvent') { if (await sure((opt.room ? opt.room + 'の、' : '') + '次の懇談会を始めますか？', 'いまの日程と回答が空になり、保護者に送ったリンクは使えなくなります。', '始める', 1)) { r = await act('newEvent', {}); if (r) { newGen(); home(); toast('新しく始めました'); } } }
   };
   function sync() { if (!dead && S && !document.hidden && /^(home|board|fams|step)$/.test(top().p)) refresh(); }
   var timer = opt.demo ? 0 : setInterval(sync, 60000); if (!opt.demo) document.addEventListener('visibilitychange', sync);
