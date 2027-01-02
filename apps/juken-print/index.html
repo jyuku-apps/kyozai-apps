@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181c,#ececee);--mute:light-dark(#5d6068,#a4a7ae);--line:light-dark(#dcdde1,#33353b);--card:light-dark(#f4f4f6,#1d1f23);--red:light-dark(#d7263d,#ff5a6e);--redink:#fff}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#17181c;--mute:#5d6068;--line:#dcdde1;--card:#f4f4f6;--red:#d7263d;--redink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141518;--ink:#ececee;--mute:#a4a7ae;--line:#33353b;--card:#1d1f23;--red:#ff5a6e}}
+:root[data-theme=dark]{--bg:#141518;--ink:#ececee;--mute:#a4a7ae;--line:#33353b;--card:#1d1f23;--red:#ff5a6e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Zen Kaku Gothic New','Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
