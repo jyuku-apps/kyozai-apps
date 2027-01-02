@@ -176,7 +176,7 @@ function makeTest(){
  let no=0;const U=[];
  blocks.forEach((b,bi)=>b.qs.forEach((q,qi)=>{q.no=++no;
   const hd=qi?'':`<div class="head"><div class="t">${L(bi)}${INS[b.kind]}</div><span class="score">　　／${b.qs.length}</span></div>`;
-  U.push(hd+`<div class="qq"><div class="nc"><span class="num">${no}</span></div><div class="bd">${q.stem}${q.c?`<div class="ops ${q.opts.join('').length<=24?'o4':'o2'}">${q.opts.map((o,i)=>`<span class="op"><i>${KANA[i]}</i>${esc(o)}</span>`).join('')}</div></div><span class="box"></span>`:`</div><span class="ln"></span>`}</div>`)}));
+  U.push(hd+`<div class="qq"><div class="nc"><span class="num">${no}</span></div><div class="bd">${q.stem}${q.c?`<div class="ops ${q.opts.every(o=>o.length<=6)?'o4':'o2'}">${q.opts.map((o,i)=>`<span class="op"><i>${KANA[i]}</i>${esc(o)}</span>`).join('')}</div></div><span class="box"></span>`:`</div><span class="ln"></span>`}</div>`)}));
  const self=col=>col;
  fit(U,h1,band(ttl+'（つづき）',true,`テストNo.${seed}`),1,self,.9,1.6);
  // 答え
