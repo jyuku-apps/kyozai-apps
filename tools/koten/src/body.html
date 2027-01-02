@@ -1,0 +1,66 @@
+<header><div class="hin"><img id="hm" alt="ミミ先生"><div><h1>古典単語ツール</h1><p>高校入試の古文によく出る150語を、頻出順に。一覧プリント・テスト（答えつき）・図のまとめをA4で作れます。</p></div></div></header>
+<main>
+<details class="card">
+ <summary>使い方</summary>
+ <ol style="margin:8px 0 0;padding-left:1.4em;line-height:1.9">
+  <li>「① 言葉をえらぶ」で、語数とジャンルをえらびます（はじめは「最重要50語」がおすすめ）。</li>
+  <li>「② 一覧」「③ テスト」「④ 図のまとめ」のボタンを押すと、下にA4の紙の形で出ます。</li>
+  <li>紙の上の「PDFを保存」を押し、保存したPDFを開いて印刷します（A4・倍率100%）。</li>
+ </ol>
+</details>
+
+<section id="pick">
+ <h2><span class="n">1</span>言葉をえらぶ</h2>
+ <div class="chips" id="sets"></div>
+ <div class="row"><span class="lab">番号でしぼる</span><span>No. <input type="number" id="f" min="1" max="150" aria-label="開始番号"> 〜 <input type="number" id="t" min="1" max="150" aria-label="終了番号"></span><span class="note">空欄なら全部。毎回10語ずつなどに使えます。</span></div>
+ <div class="row"><span class="lab">ジャンル</span><button class="c" id="all">全部えらぶ</button><button class="c" id="none">全部はずす</button></div>
+ <div class="gen" id="gen"></div>
+ <div class="row"><span>えらんだ言葉：<span class="cnt" id="cnt">0</span> 語</span></div>
+ <div class="scroll"><table class="pv"><thead><tr><th>No.</th><th>古語</th><th>意味</th><th>例文と訳</th></tr></thead><tbody id="pvb"></tbody></table></div>
+</section>
+
+<div class="two">
+<section>
+ <h2><span class="n">2</span>一覧を作る</h2>
+ <div class="row"><span class="lab">表示</span>
+  <select id="lmode" aria-label="一覧の表示"><option value="both">古語＋意味（覚える用）</option><option value="word">古語だけ（意味を書く練習）</option><option value="mean">意味だけ（古語を書く練習）</option></select></div>
+ <div class="row"><span class="lab">ならび</span>
+  <select id="lsort" aria-label="一覧のならび"><option value="no">頻出順</option><option value="gen">ジャンルごと</option><option value="rand">ランダム</option></select></div>
+ <div class="row">
+  <label><input type="checkbox" id="lex" checked> 例文</label>
+  <label><input type="checkbox" id="ltip" checked> 覚え方</label>
+  <label><input type="checkbox" id="lck" checked> チェック欄（□）</label></div>
+ <button class="p" id="mklist">一覧を作る</button>
+</section>
+<section>
+ <h2><span class="n">3</span>テストを作る</h2>
+ <div class="row"><span class="lab">問題数</span><span><input type="number" id="tn" value="20" min="1" max="100" aria-label="問題数"> 問</span></div>
+ <div class="row"><span class="lab">形式</span>
+  <select id="tmode" aria-label="テストの形式"><option value="ce">選ぶ：例文の中の意味（入試の形）</option><option value="cw">選ぶ：意味に合う古語</option><option value="cm">選ぶ：上の2つをまぜる</option><option value="wm">書く：意味</option><option value="ww">書く：古語</option><option value="wk">書く：現代かなづかい</option><option value="mix">まぜる（前半 選ぶ・後半 書く）</option></select></div>
+ <div class="row"><span class="lab">問題番号</span><input type="number" id="seed" style="width:110px" aria-label="問題番号"><button class="c" id="newseed">新しく抽選</button></div>
+ <button class="p" id="mktest">テストを作る</button>
+ <p class="note">同じえらび方・同じ「問題番号」なら、同じテストを作り直せます。答え（訳つき）は最後のページです。</p>
+</section>
+</div>
+<section>
+ <h2><span class="n">4</span>図でおぼえるまとめ</h2>
+ <p class="note" style="margin:0">一日の言葉・十二支の時刻・昔の月の名前・セットで使う言葉・かなづかいの直し方を、図で1枚に。</p>
+ <div class="row"><select id="zmode" aria-label="図のまとめの種類"><option value="both">まとめ＋穴うめ（2枚）</option><option value="0">まとめだけ</option><option value="1">穴うめだけ</option></select>
+ <button class="p" id="mkzu">図のまとめを作る</button></div>
+</section>
+
+<div id="out">
+ <div id="bar"><button class="p" id="btnpdf" hidden>PDFを保存</button><button class="p" id="btnprint" hidden>印刷する</button><span id="msg"></span></div>
+ <div id="sheet"></div>
+</div>
+
+<details class="card">
+ <summary>頻出順の決め方と、愛知の入試について</summary>
+ <div class="note" style="margin-top:8px;line-height:1.8">
+ ・高校入試・中学生向けに公開されている「古文単語一覧」7つと、公立高校入試の古文17回分（愛知11回・青森3回・秋田2回・長野1回）を調べ、「のっていた一覧の数＋入試の本文に出ていた回数」が多い順に番号をつけました。全国の入試すべてを数えた順位ではありません。<br>
+ ・「愛知の入試に出た語」は、愛知県公立入試の平成26年度〜令和8年度の古文11回分の本文に出ていた言葉です。<br>
+ ・愛知の大問四は古文か漢文の読み取りです（令和6年度は漢文、令和7・8年度は古文）。言葉の意味だけを聞く問題より、文全体の内容を読み取る問題が中心なので、単語は「読むための道具」として覚えるのがおすすめです。<br>
+ ・例文の（枕草子）などの書名は、もとの作品から取った文です（読みやすいように、一部を短くしたり表記をかえたりしています）。書名のない例文は、この教材のために作った文です。
+ </div>
+</details>
+</main>

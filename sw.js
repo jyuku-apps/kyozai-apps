@@ -4,7 +4,7 @@
    VERSION は build で自動で書きかわる */
 const VERSION = '2027-01-02-1430';
 const CACHE = 'kyozai-' + VERSION;
-const CORE = ['./', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './apps/eigo-map/', './apps/sansu-sugaku-map/', './apps/rika-map/', './apps/kanji-goku/', './apps/kanji50/', './apps/chikyugi/', './apps/benkyokku/', './apps/juken-print/', './apps/kondan/', './apps/kondan-minami/', './apps/kondan-renshu/'];
+const CORE = ['./', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './apps/eigo-map/', './apps/sansu-sugaku-map/', './apps/rika-map/', './apps/kanji-goku/', './apps/koten/', './apps/kanji50/', './apps/chikyugi/', './apps/benkyokku/', './apps/juken-print/', './apps/kondan/', './apps/kondan-minami/', './apps/kondan-renshu/'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
