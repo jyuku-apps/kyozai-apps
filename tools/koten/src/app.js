@@ -49,28 +49,32 @@ function newPage(head,cols,k){
  p.innerHTML=`<div class="hd">${head}</div><div class="bdy">${'<div class="col"></div>'.repeat(cols)}</div><div class="ft">高校入試 国語　${esc(FOOT)}　<span class="pn"></span></div>`;
  $('sheet').appendChild(p);PAGES.push(p);return p;
 }
-const over=el=>el.scrollHeight>el.clientHeight+1;
-/* units={html}。mk(col) は入れ物を作って返す */
-function flow(units,head1,headN,cols,mk,k){
- let p=newPage(head1,cols,k),ci=0,col=p.querySelectorAll('.col')[0],tg=null;
- const next=()=>{ci++;if(ci>=cols){p=newPage(headN,cols,k);ci=0}col=p.querySelectorAll('.col')[ci];tg=null};
- units.forEach(h=>{
-  for(let t=0;t<2;t++){
-   const first=!tg;if(first)tg=mk(col);
-   const tmp=document.createElement('template');tmp.innerHTML=h;const nodes=Array.prototype.slice.call(tmp.content.childNodes);
-   nodes.forEach(n=>tg.appendChild(n));
-   if(!over(col)||first||t===1)break;
-   nodes.forEach(n=>n.parentNode.removeChild(n));next();
-  }
- });
+/* 全部を1枚に入れて高さをまとめて測り、どこでページを分けるか決める（1つずつ測るより、ずっと速い）
+   units=html の配列、mk(col)=入れ物を作って返す。返り値は、段ごとの番号 [[はじめ,おわり],…] */
+function plan(units,h1,hN,cols,mk,k){
+ const p=newPage(h1,cols,k),q=newPage(hN,cols,k);
+ const c1=p.querySelector('.col'),t=mk(c1),n0=[];
+ t.innerHTML=units.map((h,i)=>{const d=document.createElement('template');d.innerHTML=h;n0.push(d.content.childElementCount);return h}).join('');
+ const top=c1.getBoundingClientRect().top,ch=t.children,cap1=c1.clientHeight,capN=q.querySelector('.col').clientHeight;
+ const A=[],B=[];let j=0;
+ n0.forEach(n=>{A.push(ch[j].getBoundingClientRect().top-top);j+=n;B.push(ch[j-1].getBoundingClientRect().bottom-top)});
+ const T=A[0],out=[];let st=0;
+ for(let i=0;i<units.length;i++){
+  const cap=out.length<cols?cap1:capN;
+  if(i>st&&B[i]-A[st]+T>cap-2){out.push([st,i]);st=i}
+ }
+ out.push([st,units.length]);
+ [q,p].forEach(x=>{PAGES.pop();x.parentNode.removeChild(x)});
+ return out;
 }
 /* ページ数がふえない中で一番大きい文字にする（最後のページの空白を減らす） */
 function fit(units,h1,hN,cols,mk,lo,hi){
- const keep=PAGES.length;
- const run=k=>{while(PAGES.length>keep){const p=PAGES.pop();p.parentNode.removeChild(p)}flow(units,h1,hN,cols,mk,k);return PAGES.length-keep};
- const P=run(lo);let k=hi;
- for(;k>lo+.001;k-=.03)if(run(k)<=P)return;
- run(lo);
+ const np=a=>Math.ceil(a.length/cols),go=k=>plan(units,h1,hN,cols,mk,k);
+ let best=go(lo),k=lo;const P=np(best),x=go(hi);
+ if(np(x)<=P){best=x;k=hi}
+ else{let b=hi;for(let i=0;i<5;i++){const m=(k+b)/2,y=go(m);if(np(y)<=P){best=y;k=m}else b=m}}
+ let p=null;
+ best.forEach((r,i)=>{if(i%cols===0)p=newPage(i?hN:h1,cols,k);mk(p.querySelectorAll('.col')[i%cols]).innerHTML=units.slice(r[0],r[1]).join('')});
 }
 function finish(pre){
  PAGES.forEach((p,i)=>p.querySelector('.pn').textContent=`${i+1} / ${PAGES.length}`);
@@ -122,7 +126,8 @@ function makeList(){
  fit(S.map((x,i)=>listRow(x,mode,o,i)),h1,hN,1,mk,1,1.6);
  finish();
 }
-$('mklist').onclick=makeList;
+const later=(id,f)=>{const b=$(id),t=b.textContent;b.onclick=()=>{b.disabled=true;b.textContent='作っています…';setTimeout(()=>{try{f()}finally{b.disabled=false;b.textContent=t}},50)}};
+later('mklist',makeList);
 
 /* ---------- テスト ---------- */
 const toks=x=>x.m.replace(/（[^）]*）/g,'').split('・').concat(x.tg);
@@ -182,7 +187,7 @@ function makeTest(){
  fit(A,band(ttl+'　答え',true,`テストNo.${seed}`)+say(3,'まちがえた言葉は、一覧の「覚え方」を見て、もう一度チェックするピョン！')+(W.some(q=>q.kind==='wm')?'<div class="rg">意味を書く問題は、だいたい合っていれば○。意味が2つ以上あるときは、1つ書ければ○です。</div>':''),band(ttl+'　答え（つづき）',true,`テストNo.${seed}`),A.length>26?2:1,mk,.9,A.length>26?1.4:1.9);
  finish(n<N?`えらんだ範囲では${n}問しか作れないので、${n}問にしました。`:'');
 }
-$('mktest').onclick=makeTest;
+later('mktest',makeTest);
 
 /* ---------- 図でおぼえるまとめ ---------- */
 function zuPage(b){
@@ -216,5 +221,5 @@ $('mkzu').onclick=()=>{
 };
 __PDF__
 upd();
-window.__T={D,mkQ,clash,wrongs,mulberry,fit};
+window.__T={D,mkQ,mulberry,mklist:makeList,mktest:makeTest};
 })();
