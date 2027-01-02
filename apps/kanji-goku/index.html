@@ -251,18 +251,31 @@ function newPage(head,cols){
 }
 const over=el=>el.scrollHeight>el.clientHeight+1;
 /* units: {html, g?} 。mkTarget(col,g,cont) は入れ物を作って返す */
+/* 1段ずつ、残りをまとめて入れてから1回だけ測り、はみ出した所から次の段へ送る（1行ずつ測るより速い） */
 function flow(units,head1,headN,cols,mk){
- let p=newPage(head1,cols),ci=0,col=p.querySelectorAll('.col')[0],tg=null,tgG=null;const started=new Set();
- const nextCol=()=>{ci++;if(ci>=cols){p=newPage(headN,cols);ci=0}col=p.querySelectorAll('.col')[ci];tg=null;tgG=null};
- for(const u of units){
-  for(let k=0;k<2;k++){
-   const before=col.childElementCount;let made=[],target=tg;
-   if(!tg||tgG!==u.g){const r=mk(col,u.g,started.has(u.g));made=r.els;target=r.target}
-   const tmp=document.createElement('template');tmp.innerHTML=u.html;const nodes=[...tmp.content.childNodes];
-   nodes.forEach(n=>target.appendChild(n));
-   if(!over(col)||before===0||k===1){tg=target;tgG=u.g;started.add(u.g);break}
-   nodes.forEach(n=>n.remove());made.forEach(n=>n.remove());nextCol();
+ let p=newPage(head1,cols),ci=0,col=p.querySelectorAll('.col')[0];const started=new Set();
+ const nextCol=()=>{ci++;if(ci>=cols){p=newPage(headN,cols);ci=0}col=p.querySelectorAll('.col')[ci]};
+ const parse=h=>{const t=document.createElement('template');t.innerHTML=h;return [...t.content.childNodes]};
+ let i=0,cap=40;
+ while(i<units.length){
+  const recs=[];let tg=null,tgG=null;
+  for(let j=i;j<units.length&&j<i+cap;j++){
+   const u=units[j];let made=[];
+   if(!tg||tgG!==u.g){const r=mk(col,u.g,started.has(u.g));made=r.els;tg=r.target;tgG=u.g}
+   const nodes=parse(u.html);nodes.forEach(n=>tg.appendChild(n));recs.push({u,nodes,made,tg});
   }
+  const cr=col.getBoundingClientRect(),lim=cr.top+col.clientHeight+1;
+  const bot=r=>{let b=0;const els=r.nodes.filter(n=>n.nodeType===1);(els.length?els:[r.tg]).forEach(e=>{b=Math.max(b,e.getBoundingClientRect().bottom)});return b};
+  let keep=recs.length;
+  for(let k=0;k<recs.length;k++){if(bot(recs[k])>lim){keep=k;break}}
+  if(keep===recs.length&&i+keep<units.length&&!over(col)){cap*=2;for(let k=recs.length-1;k>=0;k--){recs[k].nodes.forEach(n=>n.remove());recs[k].made.forEach(n=>n.remove())}continue}
+  if(keep<1)keep=1;
+  const drop=r=>{r.nodes.forEach(n=>n.remove());r.made.forEach(n=>n.remove())};
+  for(let k=recs.length-1;k>=keep;k--)drop(recs[k]);
+  while(keep>1&&over(col)){keep--;drop(recs[keep])}
+  for(let k=0;k<keep;k++)started.add(recs[k].u.g);
+  i+=keep;cap=keep+6;
+  if(i<units.length)nextCol();
  }
 }
 function finish(pre=''){
@@ -343,15 +356,21 @@ function makeList(){
   const us=its.map(x=>({g:s.g.id,html:listRow(s.g,x,mode,yomi,ck,r2)}));
   if(segs.length&&segs[segs.length-1].c===c)segs[segs.length-1].u.push(...us);else segs.push({c,u:us})});
  const run=k=>{openSheet();$('sheet').style.setProperty('--k',k);segs.forEach((sg,i)=>{c1=sg.c===1;flow(sg.u,i?headN:head1,headN,sg.c,mk)});return PAGES.length};
- // 文字を大きくしていき、ページ数がふえない一番大きいサイズにする（最後のページの空白を減らす）
- // 文字の大きさを 1〜1.5倍 で試し、ページ数が一番少なくなる中で一番大きいサイズにする（最後のページの空白を減らす）
- const Pmin=run(1);let best=1;
- for(let k=1.5;k>1;k-=.025){if(run(k)<=Pmin){best=k;break}}
+ // 文字の大きさを 1〜1.5倍 の中で、ページ数がふえない一番大きいサイズにする（最後のページの空白を減らす）
+ // 1倍で作った最後のページの埋まり方から大きさを見積もり（面積は大きさの2乗に比例）、はみ出したら少しずつ小さくする
+ const Pmin=run(1);let best=1,last=1;
+ const lp=PAGES[PAGES.length-1],bd=lp.querySelector('.bdy').getBoundingClientRect();let f=0;const cs=[...lp.querySelectorAll('.col')];
+ cs.forEach(c=>{const l=c.lastElementChild;if(l)f+=Math.min(1,Math.max(0,(l.getBoundingClientRect().bottom-bd.top)/bd.height))});f/=cs.length;
+ const used=Pmin-1+Math.max(f,.05),R=x=>Math.round(x*1000)/1000;
+ let k=R(Math.min(1.5,Math.floor(Math.sqrt(Pmin/used)/.025)*.025)),first=true;
+ while(k>1){last=k;if(run(k)<=Pmin){best=k;break}k=R(k-.05);first=false}
+ if(best>1&&first&&best<1.5){const k2=R(Math.min(1.5,best+.05));last=k2;if(run(k2)<=Pmin)best=k2}
+ if(last!==best)run(best);
  window.__K=best;
- run(best);
  finish();
 }
-$('mklist').onclick=makeList;
+const busy=(b,f,t)=>()=>{if(b.disabled)return;const o=b.textContent;b.disabled=true;b.textContent=t;setTimeout(()=>{try{f()}finally{b.disabled=false;b.textContent=o}},40)};
+$('mklist').onclick=busy($('mklist'),makeList,'一覧を作っています…');
 
 /* ---------- テスト問題を作る ---------- */
 function sameSet(gid){const L=(D.SAME[gid]||[]);return w=>{const s=new Set([w]);L.forEach(g=>{if(g.includes(w))g.forEach(x=>s.add(x))});return s}}
@@ -481,7 +500,7 @@ function makeTest(){
  {const cols=[...PAGES[PAGES.length-1].querySelectorAll('.col')];const c=cols.reduce((a,b)=>a.scrollHeight<=b.scrollHeight?a:b);const d=document.createElement('div');d.innerHTML=say(3,'よくがんばったピョン！まちがえた言葉は、一覧でもう一度チェックするピョン！');const el=d.firstChild;c.appendChild(el);if(over(c))el.remove()}
  finish((n<N?`選んだ範囲では${n}問しか作れないので、${n}問にしました。`:'')+(nw&&S.some(x=>x.g.id==='imi')?'同じ意味の漢字は、選ぶ問題になります。':''));
 }
-$('mktest').onclick=makeTest;
+$('mktest').onclick=busy($('mktest'),makeTest,'テストを作っています…');
 
 /* ---------- PDF保存 ---------- */
 let DL=null;
