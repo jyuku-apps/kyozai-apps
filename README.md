@@ -30,6 +30,10 @@
 | benkyokku | ベンキョック 縦スワイプ学習（95812f39-369c-468d-acdd-6fbef0bae07e）。サーバーなしのデモモード（記録は端末に保存） |
 | juken-print | 受験プリント印刷アプリ（9a932ea6-5281-43d7-880b-f63fde278ce3）。ページ画像（pages/・thumbs/）も同じフォルダに置く。中身の元データとページ生成は別管理（画像を差しかえて更新） |
 
+## 英単語ツールのテーマ別（apps/eigo-map の中）
+- 単語リストは `apps/eigo-map/index.html` の `const THEMES=`。1行＝[英語,品詞,意味]。学年・ページ・読みは同じファイルの `DB` から引く
+- 元データは `tools/eigo-theme/`（themes.py＝テーマと語、ov.py＝短い意味・会話・不規則動詞、mk.py＝組み立てと語数チェック）
+
 ## 懇談会の日程（apps/kondan・apps/kondan-minami・apps/kondan-renshu・kondan）
 - アーティファクトではなく、`tools/kondan/src/` を直して `python3 tools/kondan/src/build.py` で作る。**`apps/kondan/`・`apps/kondan-minami/`・`apps/kondan-renshu/`・`kondan/` の index.html は手で直さない**
 - `apps/kondan/` … 植田教室の画面、`apps/kondan-minami/` … 南教室の画面（どちらも本番用）。教室ごとに別のスプレッドシートに保存する。スクリプトは同じもの。専用リンク（`#k-合言葉`）から開く。リンクはスプレッドシートのシート「開くリンク」にある。合言葉なしでは名簿と回答は取り出せない。iPhoneのホーム画面から直接開けるように、このページには manifest を付けない
