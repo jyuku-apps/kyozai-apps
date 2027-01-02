@@ -39,6 +39,7 @@
 
 ## 英単語ツールのテーマ別（apps/eigo-map の中）
 - 単語リストは `apps/eigo-map/index.html` の `const THEMES=`。1行＝[英語,品詞,意味]。学年・ページ・読みは同じファイルの `DB` から引く
+- 印刷する範囲は「ぜんぶ／前半50語／後半50語／番号の範囲」。番号＝`THEMES` の並び順（`partRange`）。反対語（`pair`）は組の途中で切らない
 - 元データは `tools/eigo-theme/`（themes.py＝テーマと語、ov.py＝短い意味・会話・不規則動詞、mk.py＝組み立てと語数チェック）
 
 ## 古典単語ツール（apps/koten）
