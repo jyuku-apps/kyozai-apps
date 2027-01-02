@@ -535,7 +535,7 @@ nav.tabs button:focus-visible{outline:3px solid #fab005;outline-offset:-3px}
    <b>A. 熟語一覧</b>
    <div class="row">
     <div class="grp"><b>ならび</b>
-     <select id="isort"><option value="freq">入試によく出る順（頻出50→そのほか）</option><option value="grp">グループ順</option><option value="grade">学年順</option><option value="rand">ランダム</option></select></div>
+     <select id="isort"><option value="print">プリント「入試頻出 英熟語50」と同じ順</option><option value="freq">入試によく出る順（頻出50→そのほか）</option><option value="grp">グループ順</option><option value="grade">学年順</option><option value="rand">ランダム</option></select></div>
     <div class="grp"><b>表示</b>
      <select id="imode"><option value="both">英語＋意味</option><option value="en">英語だけ（意味は自分で書く）</option><option value="jp">意味だけ（英語は自分で書く）</option></select></div>
     <div class="grp"><b>例文</b>
@@ -1190,6 +1190,7 @@ function sorted(a,mode){
   if(mode==='freq')a.sort((x,y)=>rankOf.get(x[0])-rankOf.get(y[0]));
   else if(mode==='grade')a.sort((x,y)=>x[6]-y[6]||rankOf.get(x[0])-rankOf.get(y[0]));
   else if(mode==='rand')a=shuffle(a,mulberry(Date.now()&0xffffff));
+  else if(mode==='print')a.sort((x,y)=>(x[12]!==0)-(y[12]!==0)); // 頻出50をドライブの「入試頻出 英熟語50」の並び（＝データ順）で先に、そのほかはグループ順であとに
   return a; // grp = そのまま（データ順＝グループ順）
 }
 function makeList(){
