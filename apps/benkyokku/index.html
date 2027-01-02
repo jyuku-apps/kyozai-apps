@@ -6,7 +6,7 @@
 <title>ベンキョック</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* 暗いステージに教科の色が光る、スマホ縦型の学習アプリ */
 :root{
@@ -52,7 +52,7 @@ h1.scr{font-size:22px;margin:4px 0 14px;font-weight:800}
 
 /* 先生の顔（画像がないときは絵文字＋表情マーク） */
 .face{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;object-fit:cover}
-.face.emo{width:var(--s);height:var(--s);font-size:calc(var(--s)*.58);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 55%,#fff 0%),var(--tc));position:relative;border:2px solid rgba(255,255,255,.85)}
+.face.emo{width:var(--s);height:var(--s);font-size:calc(var(--s)*.58);background:var(--tc);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 55%,#fff 0%),var(--tc));position:relative;border:2px solid rgba(255,255,255,.85)}
 .face.emo::after{position:absolute;right:-4px;top:-4px;font-size:calc(var(--s)*.3);line-height:1}
 .face.e1::after{content:"♪"}.face.e2::after{content:"💢"}.face.e3::after{content:"💧"}.face.e4::after{content:"✨"}
 .face.e3{filter:saturate(.45) brightness(.85)}
@@ -125,6 +125,7 @@ img.face.img.e3{filter:saturate(.55) brightness(.9) drop-shadow(0 2px 3px rgba(0
 .feed:focus{outline:none}
 .card{--c:#888;position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;
   display:flex;flex-direction:column;padding:62px 74px 18px 18px;
+  background:var(--stage);
   background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 60%),
              radial-gradient(90% 60% at 100% 100%,color-mix(in srgb,var(--c) 14%,transparent),transparent 60%),var(--stage)}
 .card.eng{--c:var(--eng)} .card.word{--c:var(--word)} .card.math{--c:var(--math)} .card.jpn{--c:var(--jpn)} .card.sci{--c:var(--sci)} .card.soc{--c:var(--soc)}
@@ -139,7 +140,7 @@ img.face.img.e3{filter:saturate(.55) brightness(.9) drop-shadow(0 2px 3px rgba(0
 .card.is-bonus{box-shadow:inset 0 0 0 3px var(--gold)}
 h2.title{font-size:23px;line-height:1.35;margin:0 0 12px;font-weight:800;text-wrap:balance}
 .progress{position:absolute;top:56px;left:18px;right:18px;height:3px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:var(--c)}
+.progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--c)}
 .fig{flex:none;margin:0 0 10px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:12px}
 .fig svg{display:block;width:100%;height:auto}
 .steps{flex:1;min-height:150px;overflow:hidden;display:flex;flex-direction:column;gap:9px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px);padding-top:12px}
@@ -166,13 +167,13 @@ h2.title{font-size:23px;line-height:1.35;margin:0 0 12px;font-weight:800;text-wr
 .opt{border:2px solid var(--line);background:rgba(255,255,255,.07);border-radius:16px;padding:16px 14px;font-size:22px;font-weight:800;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:center;transition:transform .1s,background .2s,border-color .2s}
 .opt:active{transform:scale(.97)}
 .opt .k{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:15px}
-.opt.ok{background:color-mix(in srgb,var(--good) 30%,transparent);border-color:var(--good)}
-.opt.ng{background:color-mix(in srgb,var(--bad) 30%,transparent);border-color:var(--bad)}
+.opt.ok{background:rgba(54,217,134,.3);background:color-mix(in srgb,var(--good) 30%,transparent);border-color:var(--good)}
+.opt.ng{background:rgba(255,84,102,.3);background:color-mix(in srgb,var(--bad) 30%,transparent);border-color:var(--bad)}
 .opt:disabled{cursor:default}
 .fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.6;font-weight:700;display:none}
 .fb.show{display:block;animation:pop .25s ease-out}
-.fb.good{background:color-mix(in srgb,var(--good) 18%,rgba(0,0,0,.4));border:1px solid var(--good)}
-.fb.bad{background:color-mix(in srgb,var(--bad) 16%,rgba(0,0,0,.4));border:1px solid var(--bad)}
+.fb.good{background:#12352a;background:color-mix(in srgb,var(--good) 18%,rgba(0,0,0,.4));border:1px solid var(--good)}
+.fb.bad{background:#3b1a24;background:color-mix(in srgb,var(--bad) 16%,rgba(0,0,0,.4));border:1px solid var(--bad)}
 .fb .head{font-size:19px;font-weight:800;display:block;margin-bottom:2px}
 .fb .rev-note{display:block;margin-top:4px;color:var(--gold);font-size:13px}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
@@ -261,7 +262,7 @@ h2.title{font-size:23px;line-height:1.35;margin:0 0 12px;font-weight:800;text-wr
 .toast.on{transform:none;opacity:1;visibility:visible}
 .plus{position:absolute;z-index:30;font-weight:800;font-size:22px;color:var(--good);pointer-events:none;animation:rise .9s ease-out forwards}
 @keyframes rise{to{transform:translateY(-60px);opacity:0}}
-canvas#fx{position:absolute;inset:0;z-index:55;pointer-events:none;width:100%;height:100%}
+canvas#fx{display:none;position:absolute;inset:0;z-index:55;pointer-events:none;width:100%;height:100%}
 .demo-tag{font-size:11px;color:var(--gold);font-weight:800}
 
 @media (max-height:640px){
@@ -2179,7 +2180,7 @@ function playShort(c){
     let acc = 0, shown = 0;
     for (let k = 0; k < durs.length; k++) { if (c.elapsed >= acc) shown = k + 1; acc += durs[k]; }
     steps.forEach((s, k) => { if (k < shown && !s.classList.contains('on')) { s.classList.add('on'); box.scrollTop = box.scrollHeight; } });
-    bar.style.width = Math.min(100, c.elapsed / total * 100) + '%';
+    bar.style.transform = `scaleX(${Math.min(1, c.elapsed / total)})`;
     if (c.elapsed >= total) { c.finished = true; el.querySelector('.next-hint').classList.add('on'); return; }
     c.raf = requestAnimationFrame(tick);
   };
@@ -2635,7 +2636,8 @@ const cv = document.getElementById('fx'), cx = cv.getContext('2d');
 let parts = [], fxRAF = 0;
 function confetti(n){
   if (reduce) return;
-  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.style.display = 'block';
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
   cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const cols = ['#ff5d8f','#b78cff','#4da3ff','#ff9f43','#2fd3b4','#ffd23f','#ffffff'];
   for (let i = 0; i < n; i++) parts.push({ x:r.width / 2, y:r.height * 0.55, vx:(Math.random() - .5) * 11, vy:-Math.random() * 12 - 4, s:Math.random() * 6 + 4, c:pick(cols), a:Math.random() * 6, life:1 });
@@ -2645,7 +2647,7 @@ function confetti(n){
     parts.forEach(p => { p.vy += .45; p.x += p.vx; p.y += p.vy; p.a += .2; p.life -= .012;
       cx.save(); cx.globalAlpha = Math.max(0, p.life); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
     parts = parts.filter(p => p.life > 0 && p.y < r.height + 20);
-    if (parts.length) fxRAF = requestAnimationFrame(tick); else cx.clearRect(0, 0, r.width, r.height);
+    if (parts.length) fxRAF = requestAnimationFrame(tick); else { cv.width = cv.height = 0; cv.style.display = 'none'; }
   };
   fxRAF = requestAnimationFrame(tick);
 }
