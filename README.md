@@ -17,6 +17,13 @@
 3. 新しいアプリを足すときは `apps/<名前>/` を作り、`index.html` の `APPS`（`sub` に教科タブ：eigo / math / kokugo / rika / shakai / juken / seito / drive）と `sw.js` の `CORE` に足す。
 4. commit して main に push。
 
+### 古いiPad（iPadOS 16.2 のSafari）で動かすための決まり
+- スクリプトは `{ … }` ではなく `(function(){ … })();` でつつむ（ブロックの中の function 宣言で止まる）
+- 色に `light-dark()` を使わない。`color-mix()` は、ふつうの色を先に書いてから使う
+- フォントは `media="print" onload="this.media='all'"` で待たずに読む。PDFの部品（jsPDF・html2canvas）は、必要になってから読む
+- 紙を作るときは、1行ごとに大きさを測らず、まとめて入れて測る（英語マップの `flowRows`）。html2canvas には `ignoreElements` で、写すページ以外を外す
+- canvas は画面の近くのページだけ描く。動いていないときに描き続けない
+
 ## アプリと元のアーティファクト
 | フォルダ | 元のアーティファクト |
 |---|---|

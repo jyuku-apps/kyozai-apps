@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: 方眼ノートの上に「学年×分野」の地図。単元を押すと戻り先が線でつながり、右の欄に戻る順番とチェック問題が出る */
 :root {
@@ -62,7 +62,7 @@ h1 small { display: block; font-size: 14px; font-weight: 700; color: var(--muted
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 18px; align-items: start; }
 @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 
-.mapbox { background: color-mix(in srgb, var(--card) 85%, transparent); border: 1.5px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.mapbox { background: var(--card); background: color-mix(in srgb, var(--card) 85%, transparent); border: 1.5px solid var(--line); border-radius: 14px; overflow-x: auto; }
 .map { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 9), minmax(140px, 1fr)); min-width: calc(var(--cols, 9) * 140px); }
 .gh.jh { background: var(--accent-soft); }
 .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
@@ -288,6 +288,8 @@ document.querySelector(".seg").addEventListener("click", e => {
   else { const first = UNITS.find(u => VIEWS[view].includes(u.g) && u.pre.length); select(view === "chu" ? "中1-03" : first.id, false); }
 });
 window.addEventListener("resize", () => current && drawLinks(current, ancestors(current)));
+// フォントがあとから届いたら、つながりの線を引き直す
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>current&&drawLinks(current,ancestors(current)));
 let start = "中1-03";
 try { const s = localStorage.getItem("sansu-sugaku-map"); if (s && byId[s]) start = s; } catch (e) {}
 const go = () => { select(start, false);
