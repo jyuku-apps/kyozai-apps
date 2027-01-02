@@ -4,7 +4,7 @@
 <title>漢字・語句ツール</title>
 <meta name="claude:search" content="愛知県公立高校入試の国語に出る漢字・四字熟語・慣用句・ことわざ・語句の学習ツール。ジャンルと番号の範囲をえらんで、一覧プリントやランダムテスト（記号で選ぶ問題・書く問題、答えつき）をA4で作り、PDFで保存できる。うさぎのミミ先生が登場する白黒印刷向けのプリント作成アプリ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121826);--ink:light-dark(#1b2233,#e7ebf3);--sub:light-dark(#566079,#a3adc2);--line:light-dark(#d6dbe6,#2e3850);--card:light-dark(#f6f7fb,#1a2133);--ai:light-dark(#1f3a68,#0f1d36);--on-ai:#ffffff;--acc:light-dark(#c8402a,#ff8a70);--on-acc:light-dark(#ffffff,#1b0d08);--soft:light-dark(#e9edf6,#243049)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -48,50 +48,59 @@ table.pv th{background:var(--soft);position:sticky;top:0}
 #sheet{display:none;overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px}
 .tr{font-size:14px;line-height:1.7}
 .tr td,.tr th{padding:3px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-/* ===== A4の紙（白黒） ===== */
-.pg{width:210mm;height:297mm;padding:11mm 12mm 13mm;margin:0 auto 12px;background:#fff;color:#000;position:relative;overflow:hidden;display:flex;flex-direction:column;font:10.5pt/1.45 "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+/* ===== A4の紙（プリント「愛知入試 漢字・語句」と同じデザイン） ===== */
+.pg{width:210mm;height:297mm;padding:9mm 11mm 11mm;margin:0 auto 12px;background:#fff;color:#111;position:relative;overflow:hidden;display:flex;flex-direction:column;font:10.5pt/1.42 "Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .pg .hd{flex:none}
-.pg .bdy{flex:1;display:flex;gap:6mm;overflow:hidden;min-height:0}
+.pg .bdy{flex:1;display:flex;gap:5mm;overflow:hidden;min-height:0}
 .pg .col{flex:1;overflow:hidden;min-height:0}
-.pg .ft{position:absolute;left:12mm;right:12mm;bottom:5mm;font-size:8pt;display:flex;justify-content:space-between}
-.pg h3{margin:0;font-size:16pt;line-height:1.25}
-.pg .top{display:flex;gap:4mm;align-items:center;margin-bottom:2mm}
-.pg .top img{width:17mm;height:17mm;flex:none}
-.pg .top .tt{flex:1}
-.pg .say{border:1.2px solid #000;border-radius:3mm;padding:1.2mm 3mm;font-size:9.5pt;max-width:78mm;position:relative}
-.pg .meta{display:flex;gap:8mm;align-items:flex-end;font-size:10.5pt;margin:1mm 0 2mm}
-.pg .meta .nm{flex:1;border-bottom:1px solid #000;padding-bottom:.6mm}
-.pg .rg{font-size:9pt;border:1px solid #000;padding:1.2mm 2.5mm;margin-bottom:2.5mm}
-.pg .mini{font-size:9pt;border-bottom:1px solid #000;padding-bottom:1mm;margin-bottom:2.5mm;display:flex;justify-content:space-between}
-.pg .gh{font-weight:700;font-size:11.5pt;border-left:2.5mm solid #000;padding-left:2mm;margin:1.5mm 0 1.2mm;display:flex;justify-content:space-between;align-items:baseline;gap:3mm}
-.pg .gh small{font-weight:400;font-size:8.5pt}
-.pg table.l{width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:2mm}
-.pg table.l th,.pg table.l td{border:1px solid #000;padding:1mm 1.8mm;text-align:left;vertical-align:middle}
-.pg table.l th{font-weight:700;font-size:9pt;background:#fff;border-bottom:1.6px solid #000}
-.pg table.l td.no{width:7mm;text-align:right;font-size:9pt}
-.pg table.l td.ck{width:6mm}
-.pg table.l td.w{font-weight:700;white-space:nowrap}
-.pg table.l td.yo{font-size:8.5pt;white-space:nowrap}
-.pg table.l td.bk{height:9mm}
-.pg table.l td.hn small{font-size:8pt;color:#000}
-.pg table.l td.sm{font-size:9pt}
-.pg table.l u{text-decoration:none;border-bottom:1.3px solid #000}
-.pg .sec{font-weight:700;font-size:11pt;margin:1mm 0 1.5mm;border-left:2.5mm solid #000;padding-left:2mm}
-.pg .q{display:flex;gap:2mm;align-items:flex-start;padding:1.6mm 0;border-bottom:1px dotted #888}
-.pg .q .no{min-width:7mm;text-align:right;font-weight:700}
-.pg .q .bd{flex:1;min-width:0}
-.pg .q .tg{display:inline-block;border:1px solid #000;border-radius:1mm;font-size:7.5pt;padding:0 1mm;margin-right:1.5mm;vertical-align:1px}
-.pg .q u{text-decoration:none;border-bottom:1.3px solid #000}
-.pg .q .op{display:grid;gap:.4mm 4mm;margin-top:.8mm;font-size:10pt}
-.pg .q .op.c4{grid-template-columns:repeat(4,auto);justify-content:start}
-.pg .q .op.c2{grid-template-columns:1fr 1fr}
-.pg .q .op.c1{grid-template-columns:1fr}
-.pg .q .ab{flex:none;width:15mm;height:8mm;border:1px solid #000;align-self:center}
-.pg .q .ln{display:block;border-bottom:1px solid #000;height:7.5mm}
-.pg .q .ht{font-size:9pt}
-.pg .a{display:flex;gap:2mm;padding:.7mm 0;font-size:9.5pt;border-bottom:1px dotted #aaa;break-inside:avoid}
-.pg .a .no{min-width:7mm;text-align:right;font-weight:700}
-.pg .a b{font-size:10.5pt}
+.pg .ft{position:absolute;bottom:4mm;left:0;right:0;text-align:center;font-size:8pt;color:#777}
+.pg .band{background:#1e5aa8;color:#fff;border-radius:3mm;padding:1.4mm 4mm;font-weight:900;font-size:14.5pt;line-height:1.3;margin-bottom:2mm}
+.pg .band.q{background:#c2185b}
+.pg .band small{font-size:.6em;font-weight:700;margin-left:3mm}
+.pg .say{display:flex;align-items:center;gap:2.5mm;margin:1.2mm 0 1.6mm}
+.pg .say img{width:20mm;height:20mm;border-radius:2.5mm;flex:none}
+.pg .bub{flex:1;border:.6mm solid #f48fb1;background:#fff7fa;border-radius:4mm;padding:1.4mm 3mm}
+.pg .bub b{color:#c2185b}
+.pg .bub .nm{font-size:.78em;color:#c2185b;font-weight:900;display:block}
+.pg .meta{display:flex;gap:6mm;align-items:flex-end;margin:.5mm 0 1.2mm;font-size:10pt}
+.pg .meta .nm{flex:1;border-bottom:.3mm solid #888;padding-bottom:.5mm}
+.pg .rg{font-size:8.5pt;color:#555;margin:0 0 1mm}
+.pg .head{display:flex;align-items:center;gap:2mm;margin:1.4mm 0 .8mm}
+.pg .head .t{flex:1;font-weight:900;font-size:1.05em;border-left:2.2mm solid #f48fb1;padding-left:2mm}
+.pg .head small{font-weight:400;font-size:.72em;color:#555;margin-left:2mm}
+.pg .score{border:.5mm solid #c2185b;border-radius:2mm;padding:.3mm 3mm;font-size:.85em;font-weight:900;color:#c2185b;white-space:nowrap}
+.pg table.l,.pg table.ans{width:100%;border-collapse:collapse;margin-bottom:2mm}
+.pg table.l th,.pg table.l td,.pg table.ans th,.pg table.ans td{border:.3mm solid #888;padding:.5mm 1.3mm;vertical-align:middle;text-align:left;font-size:9.6pt}
+.pg table.l th,.pg table.ans th{background:#e6f0fb;font-weight:700;white-space:nowrap;font-size:8.6pt}
+.pg td.w{font-weight:900;white-space:nowrap}
+.pg .rd{font-size:.75em;color:#666;font-weight:400;display:block;margin-top:-.4mm}
+.pg td.no,.pg td.n{width:6.5mm;text-align:right;color:#555;font-size:8.5pt;white-space:nowrap}
+.pg td.ck{width:5mm;text-align:center}
+.pg td.bk{height:8.5mm}
+.pg td.hn small{font-size:8pt;color:#555}
+.pg td.sm{font-size:8.8pt}
+.pg table.l{table-layout:fixed}
+.pg table.l td{overflow-wrap:anywhere}
+.pg table.l td.w{white-space:normal}
+.pg .mass{display:inline-flex;gap:1mm;vertical-align:middle}
+.pg .mass span{display:inline-block;width:7.5mm;height:7.5mm;border:.3mm solid #888;text-align:center;line-height:7.3mm;font-size:11pt;color:#555}
+.pg td.a{font-weight:900;color:#c2185b;text-align:center;width:6mm}
+.pg table.ans td{font-size:9pt;padding:.35mm 1.2mm}
+.pg table.ans{margin-bottom:1.2mm}
+.pg td small{font-size:.8em;color:#555}
+.pg u{text-decoration:none;border-bottom:.5mm solid #c2185b;white-space:nowrap}
+.pg .qq{display:flex;align-items:center;gap:2mm;border-bottom:.25mm dashed #bbb;padding:1.2mm 0}
+.pg .qq .nc{width:7.5mm;flex:none}
+.pg .num{display:inline-block;min-width:6.4mm;height:6.4mm;line-height:6.4mm;border-radius:3.2mm;background:#1e5aa8;color:#fff;font-weight:900;font-size:.78em;text-align:center;padding:0 1mm}
+.pg .qq .bd{flex:1;min-width:0}
+.pg .ops{margin-top:.2mm}
+.pg .ops.in{margin-left:4mm}
+.pg .op{display:inline-block;margin-right:3.5mm;white-space:nowrap}
+.pg .op i{font-style:normal;font-weight:900;color:#1e5aa8;margin-right:.6mm}
+.pg .box{flex:none;width:11mm;height:8.5mm;border:.5mm solid #333;border-radius:1.5mm}
+.pg .tg{display:inline-block;border:.3mm solid #1e5aa8;color:#1e5aa8;border-radius:1mm;font-size:7.5pt;line-height:1.35;padding:0 1mm;margin-right:1.5mm;vertical-align:1px}
+.pg .ln{display:block;border-bottom:.3mm solid #555;height:7.5mm}
+.pg .ht{font-size:8.5pt;color:#555}
 @media print{@page{size:A4;margin:0}body{background:#fff}header,main>*:not(#out){display:none!important}#bar{display:none!important}main{padding:0;max-width:none}#sheet{display:block;border:0;padding:0;background:#fff}.pg{margin:0;box-shadow:none;height:296.5mm;break-after:page}.pg:last-child{break-after:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -102,7 +111,7 @@ table.pv th{background:var(--soft);position:sticky;top:0}
  <ol style="margin:8px 0 0;padding-left:1.4em;line-height:1.9">
   <li>「① ジャンルをえらぶ」で、プリントにしたいジャンルにチェックを入れます（番号で範囲もしぼれます）。</li>
   <li>「② 一覧を作る」か「③ テストを作る」を押すと、下にA4の紙の形で出ます。</li>
-  <li>紙の上の「PDFを保存」を押し、保存したPDFを開いて印刷します（A4・倍率100%・白黒）。</li>
+  <li>紙の上の「PDFを保存」を押し、保存したPDFを開いて印刷します（A4・倍率100%）。</li>
  </ol>
 </details>
 
@@ -187,6 +196,7 @@ const G=[
   items:D.GOKU.map((y,i)=>({no:i+1,w:y[0],m:y[1],yo:y[2]}))}
 ];
 const GM=Object.fromEntries(G.map(g=>[g.id,g]));
+const NUM={yomi:'①',imi:'②',yoji:'③',kanyo:'④',koto:'⑤',goku:'⑥'};
 
 $('gen').innerHTML=G.map(g=>`<div class="g"><label class="t"><input type="checkbox" id="c_${g.id}" checked> ${g.name}<span class="note">（${g.items.length}個）</span></label>
  <div class="r">No. <input type="number" id="f_${g.id}" min="1" max="${g.items.length}" aria-label="${g.name} 開始番号"> 〜 <input type="number" id="t_${g.id}" min="1" max="${g.items.length}" aria-label="${g.name} 終了番号"></div></div>`).join('');
@@ -223,11 +233,11 @@ function newSeed(){$('seed').value=1000+Math.floor(Math.random()*9000)}
 $('newseed').onclick=newSeed;newSeed();
 
 /* ---------- 紙を並べる ---------- */
-let SHEETNAME='',PAGES=[];
+let SHEETNAME='',PAGES=[],FOOT='';
 function openSheet(){const s=$('sheet');s.innerHTML='';s.style.display='block';$('bar').style.display='flex';PAGES=[];return s}
 function newPage(head,cols){
  const p=document.createElement('div');p.className='pg';
- p.innerHTML=`<div class="hd">${head}</div><div class="bdy">${'<div class="col"></div>'.repeat(cols)}</div><div class="ft"><span>漢字・語句ツール（愛知入試 国語）</span><span class="pn"></span></div>`;
+ p.innerHTML=`<div class="hd">${head}</div><div class="bdy">${'<div class="col"></div>'.repeat(cols)}</div><div class="ft">愛知県公立入試 国語　${esc(FOOT)}　<span class="pn"></span></div>`;
  $('sheet').appendChild(p);PAGES.push(p);return p;
 }
 const over=el=>el.scrollHeight>el.clientHeight+1;
@@ -254,14 +264,22 @@ function finish(pre=''){
 }
 function msg(t){$('msg').textContent=t}
 function today(){const d=new Date();return `${d.getMonth()+1}月${d.getDate()}日`}
-const top=(img,title,say)=>`<div class="top"><img src="${IMG[img]}" alt=""><div class="tt"><h3>${title}</h3></div>${say?`<div class="say">${say}</div>`:''}</div>`;
+const band=(t,q,sub)=>`<div class="band${q?' q':''}">${t}${sub?`<small>${sub}</small>`:''}</div>`;
+const say=(img,t)=>`<div class="say"><img src="${IMG[img]}" alt=""><div class="bub"><span class="nm">ミミ先生</span>${t}</div></div>`;
 
 /* ---------- 一覧 ---------- */
+function colW(gid,mode,c1){
+ if(gid==='yomi')return [24,16,0];
+ if(gid==='imi')return [62,26,0];
+ const w={yoji:c1?34:27,kanyo:c1?44:33,koto:c1?62:40,goku:c1?44:32}[gid];
+ if(mode==='mean')return [gid==='yoji'?40:(c1?78:w),0];
+ return [w,0];
+}
 function listCols(gid,mode,yomi){
  // [見出し, クラス]
  if(gid==='yomi')return ['読み','漢字','例文'];
  if(gid==='imi')return mode==='both'?['漢字','同じ意味の熟語','ちがう意味の熟語']:['漢字','同じ意味の熟語','この中からえらぶ'];
- if(gid==='yoji')return mode==='mean'?['四字熟語','意味']:(yomi?['四字熟語','読み','意味']:['四字熟語','意味']);
+ if(gid==='yoji')return ['四字熟語','意味'];
  return ['言葉','意味'];
 }
 function listRow(g,x,mode,yomi,ck,r){
@@ -277,34 +295,44 @@ function listRow(g,x,mode,yomi,ck,r){
   const ch=shuffle([x.m,...x.other],r).map(esc).join('・');
   return `<tr>${c}${no}<td>${x.w}</td>${bk}<td class="sm">${ch}</td></tr>`;
  }
- const w=`<td class="w">${esc(x.w)}</td>`,m=`<td>${esc(showM(x.m))}</td>`;
- const yo=(g.id==='yoji'&&yomi&&mode!=='mean')?`<td class="yo">${esc(x.r)}</td>`:'';
- if(mode==='both')return `<tr>${c}${no}${w}${yo}${m}</tr>`;
- if(mode==='word')return `<tr>${c}${no}${w}${yo}${bk}</tr>`;
+ const yo=(g.id==='yoji'&&yomi)?`<span class="rd">${esc(x.r)}</span>`:'';
+ const w=`<td class="w">${esc(x.w)}${yo}</td>`,m=`<td>${esc(showM(x.m))}</td>`;
+ if(mode==='both')return `<tr>${c}${no}${w}${m}</tr>`;
+ if(mode==='word')return `<tr>${c}${no}${w}${bk}</tr>`;
  const dup=g.items.some(y=>y.w!==x.w&&clean(y.m)===clean(x.m));
  const hint=g.id==='yoji'?yojiHint(x.w):(dup?(g.id==='goku'?x.yo[0]:plainW(x.w)[0])+'…':'');
- return `<tr>${c}${no}<td class="bk hn" style="width:${g.id==='yoji'?34:44}mm">${hint?`<small>${esc(hint)}</small>`:''}</td>${m}</tr>`;
+ if(g.id==='yoji')return `<tr>${c}${no}<td class="bk"><span class="mass">${[...hint].map(ch=>`<span>${ch==='□'?'':esc(ch)}</span>`).join('')}</span></td>${m}</tr>`;
+ return `<tr>${c}${no}<td class="bk hn">${hint?`<small>${esc(hint)}</small>`:''}</td>${m}</tr>`;
 }
 function makeList(){
  const S=sel();if(!S.length){openSheet();msg(EMPTYR.length?`${EMPTYR.join('・')}：その番号の範囲に言葉がありません。`:'ジャンルをえらんでください');return}
  const mode=$('lmode').value,yomi=$('lyomi').checked,ck=$('lck').checked,tip=$('ltip').checked;
  const seed=+$('seed').value||1,r=mulberry(seed),r2=mulberry(seed+7);
- const ttl={both:'漢字・語句 一覧',word:'漢字・語句 一覧（意味を書く練習）',mean:'漢字・語句 一覧（言葉を書く練習）'}[mode];
+ const one=S.length===1?S[0].g:null,cnt=S.reduce((a,x)=>a+x.its.length,0);
+ const ttl=(one?`${NUM[one.id]} ${one.name} まとめ（${cnt}）`:'漢字・語句 一覧')+{both:'',word:'（意味を書く練習）',mean:'（言葉を書く練習）'}[mode];
  SHEETNAME=ttl;openSheet();
- const units=[];
- S.forEach(s=>{let its=s.its;if($('lsort').value==='rand')its=shuffle(its,r);its.forEach(x=>units.push({g:s.g.id,html:listRow(s.g,x,mode,yomi,ck,r2)}))});
- const say=mode==='both'?'声に出して読んでから、かくして言えるかためすピョン！':'書けたら、答えの一覧で丸つけするピョン！';
- const head1=top(1,ttl,say)+(mode==='both'?'':`<div class="meta"><div class="nm">名前：</div><div>${today()}</div></div>`)+`<div class="rg">範囲：${esc(rangeText(S))}</div>`;
- const headN=`<div class="mini"><span>${ttl}（つづき）</span><span>${esc(rangeText(S))}</span></div>`;
- flow(units,head1,headN,1,(col,gid,cont)=>{
+ FOOT=ttl;
+ const sayT=(tip&&one?one.tip+' ':'')+(mode==='both'?'声に出して読んでから、かくして言えるかためすピョン！':'書けたら、答えの一覧で丸つけするピョン！');
+ const head1=band(ttl,false,'（愛知入試 国語）')+say(1,sayT)+(mode==='both'?'':`<div class="meta"><div class="nm">名前：</div><div>${today()}</div></div>`)+`<div class="rg">範囲：${esc(rangeText(S))}</div>`;
+ const headN=band(ttl+'（つづき）',false,'');
+ let c1=true;
+ const mk=(col,gid,cont)=>{
   const g=GM[gid],cols=listCols(gid,mode,yomi);
-  const h=document.createElement('div');h.className='gh';
-  h.innerHTML=`<span>${g.name}${cont?'（つづき）':''}</span>${tip&&!cont?`<small>ミミ先生：${g.tip}</small>`:''}`;
+  const h=document.createElement('div');h.className='head';
+  h.innerHTML=`<div class="t">${g.name}${cont?'（つづき）':''}</div>`;
   const t=document.createElement('table');t.className='l';
-  t.innerHTML=`<thead><tr>${ck?'<th></th>':''}<th>No.</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody></tbody>`;
+  const W=colW(gid,mode,c1);
+  t.innerHTML=`<colgroup>${ck?'<col style="width:5mm">':''}<col style="width:7mm">${W.map(w=>`<col${w?` style="width:${w}mm"`:''}>`).join('')}</colgroup><thead><tr>${ck?'<th></th>':''}<th>No.</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody></tbody>`;
   col.appendChild(h);col.appendChild(t);
   return {els:[h,t],target:t.tBodies[0]};
- });
+ };
+ // 例文つきのジャンルは1段、ほかは2段。段の数がかわるところでページを分ける
+ const segs=[];
+ S.forEach(s=>{const c=(s.g.id==='yomi'||s.g.id==='imi'||mode!=='both')?1:2;let its=s.its;
+  if($('lsort').value==='rand'){if(s.g.id==='yomi'){const gr={};its.forEach(x=>(gr[x.w]=gr[x.w]||[]).push(x));its=shuffle(Object.values(gr),r).flat()}else its=shuffle(its,r)}
+  const us=its.map(x=>({g:s.g.id,html:listRow(s.g,x,mode,yomi,ck,r2)}));
+  if(segs.length&&segs[segs.length-1].c===c)segs[segs.length-1].u.push(...us);else segs.push({c,u:us})});
+ segs.forEach((sg,i)=>{c1=sg.c===1;flow(sg.u,i?headN:head1,headN,sg.c,mk)});
  finish();
 }
 $('mklist').onclick=makeList;
@@ -323,12 +351,13 @@ function pickDistract(g,x,r,its,k=3){
 /* 選択問題の候補: {key, tag, stem, ans, wrong[], expl} */
 function choicePool(g,its,r){
  const P=[],has=new Set(its.map(x=>x.w));
- const add=(key,stem,ans,wrong,expl,also)=>P.push({key,also,g:g.id,tag:g.short,stem,ans,wrong,expl:expl||''});
- if(g.id==='yomi')its.forEach(x=>add(x.w+x.m,`${x.q[0]}<span class="ht">（――のカタカナに合う漢字）</span>`,x.m,x.q[2]));
+ const mkOf=w=>{const it=g.items.find(y=>y.w===w);return it&&it.m?'M:'+g.id+clean(it.m):''};
+ const add=(key,stem,ans,wrong,expl,also)=>P.push({key,also,mk:mkOf(key),g:g.id,tag:g.short,stem,ans,wrong,expl:expl||''});
+ if(g.id==='yomi')its.forEach(x=>add(x.w+x.m,x.q[0],x.m,x.q[2]));
  else if(g.id==='imi')its.forEach(x=>add(x.w,`${x.w}と同じ意味で使われている熟語`,x.m,x.other));
  else{
   const bank=(Q,K,f)=>Q.forEach((q,i)=>{const k=K[i];if(k&&has.has(k))f(q,k)});
-  if(g.id==='yoji')bank(D.Q3B.concat(D.Q3C),D.Q3K,(q,k)=>add(k,`「${esc(q[0])}」の□に入る漢字`,q[1],q[2],k));
+  if(g.id==='yoji')bank(D.Q3B.concat(D.Q3C),D.Q3K,(q,k)=>add(k,`「${esc(q[0])}」の${q[0].includes('□□')?'□□に入る二字':'□に入る漢字'}`,q[1],q[2],k));
   if(g.id==='kanyo')bank(D.Q4A,D.Q4K,(q,k)=>add(k,`${esc(q[0]).replace('（　）','［　　　］')}<span class="ht">（［　］に入る言葉）</span>`,q[1],q[2],k));
   if(g.id==='koto')bank(D.Q5,D.Q5K,(q,k)=>add(k,esc(q[0]).replace('（　）','［　　　］')+(q[0].includes('（　）')?'<span class="ht">（［　］に入ることわざ）</span>':''),q[1],q[2],'',(q[0].match(/「(.*?)」/)||[])[1]));
   if(g.id==='goku')bank(D.Q6,D.Q6K,(q,k)=>add(k,`${q[0]}<span class="ht">（――の言葉の意味）</span>`,q[1],q[2]));
@@ -345,15 +374,15 @@ function choicePool(g,its,r){
 /* 書く問題の候補: {key, tag, stem, ansHtml} */
 function writePool(g,its,r,kind){
  const P=[];
- const add=(key,stem,ans,t)=>P.push({key,g:g.id,tag:g.short,stem,ans,wt:t});
- if(g.id==='yomi'){its.forEach(x=>add(x.w+x.m,`${x.q[0]}<span class="ht">（――のカタカナを漢字で書く）</span>`,esc(x.m),'w'));return P}
+ const add=(key,stem,ans,t)=>{const it=g.items.find(y=>y.w===key);P.push({key,mk:it&&it.m&&g.id!=='yomi'?'M:'+g.id+clean(it.m):'',g:g.id,tag:g.short,stem,ans,wt:t})};
+ if(g.id==='yomi'){its.forEach(x=>add(x.w+x.m,x.q[0],esc(x.m),'w'));return P}
  if(g.id==='imi')return null;
  const label={yoji:'四字熟語',kanyo:'慣用句',koto:'ことわざ',goku:'言葉'}[g.id];
  its.forEach(x=>{
   if(kind!=='mean'){
    let hint,ans=esc(x.w);
    if(g.id==='yoji'){hint=yojiHint(x.w,r);ans+=`<small>（${esc(x.r)}）</small>`}
-   else if(g.id==='goku'){hint=x.yo[0]+'…';ans+=x.yo!==x.w?`<small>（${esc(x.yo)}　ひらがなでも○）</small>`:''}
+   else if(g.id==='goku'){hint=x.yo[0]+'…';ans+=x.yo!==x.w?(x.w.includes('（')?'<small>（ひらがなでも○）</small>':`<small>（${esc(x.yo)}　ひらがなでも○）</small>`):''}
    else hint=plainW(x.w)[0]+'…';
    const alts=g.items.filter(y=>y.w!==x.w&&clean(y.m)===clean(x.m)&&y.w[0]===x.w[0]).map(y=>y.w);
    if(alts.length)ans+=`<small>　※${alts.map(esc).join('・')}も○</small>`;
@@ -370,16 +399,12 @@ function draw(pools,n,r,used){
  let idx=qs.map(()=>0),alive=true;
  while(out.length<n&&alive){alive=false;
   for(let i=0;i<qs.length&&out.length<n;i++){
-   while(idx[i]<qs[i].length){const q=qs[i][idx[i]++];if(used.has(q.key)||(q.also&&used.has(q.also)))continue;used.add(q.key);if(q.also)used.add(q.also);out.push(q);alive=true;break}
+   while(idx[i]<qs[i].length){const q=qs[i][idx[i]++];const ks=[q.key,q.also,q.mk].filter(Boolean);if(ks.some(k=>used.has(k)))continue;ks.forEach(k=>used.add(k));out.push(q);alive=true;break}
   }
  }
  return out;
 }
-function optHtml(opts){
- const L=Math.max(...opts.map(o=>o.length));
- const cls=L<=7?'c4':L<=17?'c2':'c1';
- return `<div class="op ${cls}">${opts.map((o,i)=>`<span>${KANA[i]}　${esc(o)}</span>`).join('')}</div>`;
-}
+function optHtml(opts,stem){const L=stem.replace(/<[^>]+>/g,'').length+opts.join('').length+opts.length*2;const inl=L<=40;return `<${inl?'span':'div'} class="ops${inl?' in':''}">${opts.map((o,i)=>`<span class="op"><i>${KANA[i]}</i>${esc(o)}</span>`).join('')}</${inl?'span':'div'}>`}
 function makeTest(){
  const S=sel();if(!S.length){openSheet();msg(EMPTYR.length?`${EMPTYR.join('・')}：その番号の範囲に言葉がありません。`:'ジャンルをえらんでください');return}
  const N=Math.max(1,Math.min(80,Math.round(+$('tn').value)||20)),seed=+$('seed').value||1,r=mulberry(seed);
@@ -398,25 +423,47 @@ function makeTest(){
  // 正解の位置をア〜エにかたよらせない
  const pos=k=>Math.floor(r()*k);
  C.forEach(q=>{const k=1+q.wrong.length;const p=pos(k);const w=shuffle(q.wrong,r);q.opts=[...w.slice(0,p),q.ans,...w.slice(p)];q.ai=p});
- const ttl='漢字・語句テスト';SHEETNAME=`${ttl}_問題番号${seed}`;openSheet();
- const head1=top(2,ttl,'あわてず、ていねいに解くピョン！')+`<div class="meta"><div class="nm">名前：</div><div>${today()}　　得点　　　／${n}</div></div><div class="rg">範囲：${esc(rangeText(S))}　／　${n}問（問題番号 ${seed}）</div>`;
- const headN=`<div class="mini"><span>${ttl}（つづき）</span><span>問題番号 ${seed}</span></div>`;
+ const one=S.length===1?S[0].g:null;
+ const ttl=one?`${NUM[one.id]} ${one.name} 練習問題`:'漢字・語句テスト';SHEETNAME=`${ttl}_テストNo${seed}`;FOOT=ttl;openSheet();
+ const head1=band(ttl,true,`テストNo.${seed}`)+say(2,'あわてず、ていねいに解くピョン！')+`<div class="meta"><div class="nm">名前：</div><div>${today()}</div></div><div class="rg">範囲：${esc(rangeText(S))}　／　${n}問</div>`;
+ const headN=band(ttl+'（つづき）',true,`テストNo.${seed}`);
+ const order=S.map(x=>x.g.id);
+ const blocks=[];
+ const addBlocks=(Q,kind)=>order.forEach(gid=>{const qs=Q.filter(q=>q.g===gid);if(qs.length)blocks.push({gid,kind,qs})});
+ addBlocks(C,'c');addBlocks(W,'w');
+ // ジャンルが多くて1まとまりの問題が少ないときは、「選ぶ」「書く」の2つにまとめ、問題ごとにジャンル名をつける
+ const byKind=blocks.length>2&&n/blocks.length<4;
+ if(byKind){blocks.length=0;if(C.length)blocks.push({gid:'*',kind:'c',qs:C});if(W.length)blocks.push({gid:'*',kind:'w',qs:W})}
+ const INS={c:{'*':`問いの答えを選び、記号で答えよう`,yomi:'カタカナの部分を漢字にしたものを選ぼう',imi:'傍線部の漢字と同じ意味で使われている熟語を選ぼう',yoji:'四字熟語　問いに合うものを選ぼう',kanyo:'慣用句　問いに合うものを選ぼう',koto:'ことわざ　問いに合うものを選ぼう',goku:'文章に出る語句　問いに合うものを選ぼう'},
+  w:{'*':'問いの答えを書こう',yomi:'カタカナの部分を漢字で書こう',yoji:'四字熟語　問いの答えを書こう',kanyo:'慣用句　問いの答えを書こう',koto:'ことわざ　問いの答えを書こう',goku:'文章に出る語句　問いの答えを書こう'}};
  const units=[];let no=0;
- if(C.length){units.push({g:'s',html:`<div class="sec">${W.length?'Ⅰ　':''}次の問いの答えをア〜${KANA[Math.max(...C.map(q=>q.opts.length))-1]}から一つ選び、記号で答えなさい。</div>`});
-  C.forEach(q=>{no++;q.no=no;units.push({g:'s',html:`<div class="q"><span class="no">${no}</span><div class="bd"><span class="tg">${q.tag}</span>${q.stem}${optHtml(q.opts)}</div><span class="ab"></span></div>`})})}
- if(W.length){units.push({g:'s',html:`<div class="sec">${C.length?'Ⅱ　':''}次の問いに答えなさい。</div>`});
-  W.forEach(q=>{no++;q.no=no;units.push({g:'s',html:`<div class="q"><span class="no">${no}</span><div class="bd"><span class="tg">${q.tag}</span>${q.stem}<span class="ln"></span></div></div>`})})}
+ blocks.forEach((bk,bi)=>{
+  const L=blocks.length>1?String.fromCharCode(65+bi)+'　':'';
+  units.push({g:'s',html:`<div class="head"><div class="t">${L}${INS[bk.kind][bk.gid]}</div><span class="score">　　／${bk.qs.length}</span></div>`});
+  bk.qs.forEach(q=>{no++;q.no=no;q.blk=bi;
+   const tg=byKind?`<span class="tg">${q.tag}</span>`:'';
+   const st=byKind&&q.g==='yomi'?q.stem+`<span class="ht">（――のカタカナを漢字${bk.kind==='c'?'にしたもの':'で書く'}）</span>`:q.stem;
+   units.push({g:'s',html:bk.kind==='c'?`<div class="qq"><div class="nc"><span class="num">${no}</span></div><div class="bd">${tg}${st}${optHtml(q.opts,tg+st)}</div><span class="box"></span></div>`
+    :`<div class="qq"><div class="nc"><span class="num">${no}</span></div><div class="bd">${tg}${st}<span class="ln"></span></div></div>`})});
+ });
  // 見出しと最初の問題を同じページにするため、見出しは次の問題とくっつける
- const merged=[];for(let i=0;i<units.length;i++){if(units[i].html.startsWith('<div class="sec">')&&units[i+1]){merged.push({g:'s',html:units[i].html+units[i+1].html});i++}else merged.push(units[i])}
+ const merged=[];for(let i=0;i<units.length;i++){if(units[i].html.startsWith('<div class="head">')&&units[i+1]){merged.push({g:'s',html:units[i].html+units[i+1].html});i++}else merged.push(units[i])}
  const plain=(col)=>({els:[],target:col});
  flow(merged,head1,headN,1,plain);
- // 答え
- const au=[];
- C.forEach(q=>au.push({g:'a',html:`<div class="a"><span class="no">${q.no}</span><span><b>${KANA[q.ai]}</b>　${esc(q.ans)}${q.expl?`<small>（${esc(q.expl)}）</small>`:''}</span></div>`}));
- W.forEach(q=>au.push({g:'a',html:`<div class="a"><span class="no">${q.no}</span><span><b>${q.ans}</b></span></div>`}));
- const ah=top(3,`答え　<span style="font-size:10pt;font-weight:400">（${ttl}　問題番号 ${seed}）</span>`,'よくがんばったピョン！まちがえた言葉は一覧でもう一度チェック！')+(W.some(q=>q.wt==='m')?'<div class="rg">意味を書く問題は、だいたい合っていれば○にしてください。</div>':'');
- flow(au,ah,`<div class="mini"><span>答え（つづき）</span><span>問題番号 ${seed}</span></div>`,2,plain);
- finish(n<N?`選んだ範囲では${n}問しか作れないので、${n}問にしました。`:'');
+ // 答え（ブロックごとの見出しつき・2段）
+ const hasC=C.length>0,au=[];
+ blocks.forEach((bk,bi)=>{
+  const L=blocks.length>1?String.fromCharCode(65+bi)+'　':'';
+  au.push({g:'a'+bi,hd:`${L}${bk.kind==='c'?'選ぶ問題':'書く問題'}${bk.gid==='*'?'':`（${GM[bk.gid].name}）`}`,c:bk.kind==='c',html:''});
+  bk.qs.forEach(q=>au.push({g:'a'+bi,c:bk.kind==='c',html:`<tr><td class="n">${q.no}</td>${bk.kind==='c'?`<td class="a">${KANA[q.ai]}</td>`:''}<td>${bk.kind==='c'?esc(q.ans):q.ans}${q.expl?`<small>（${esc(q.expl)}）</small>`:''}</td></tr>`}));
+ });
+ const heads={};au.forEach(u=>{if(u.hd)heads[u.g]={hd:u.hd,c:u.c}});
+ const au2=au.filter(u=>!u.hd);
+ const ah=band(ttl+'　答え',true,`テストNo.${seed}`)+(W.some(q=>q.wt==='m')?'<div class="rg">意味を書く問題は、だいたい合っていれば○にしてください。</div>':'');
+ flow(au2,ah,band(ttl+'　答え（つづき）',true,`テストNo.${seed}`),2,(col,g,cont)=>{const h=heads[g];const d=document.createElement('div');d.className='head';d.innerHTML=`<div class="t">${h.hd}${cont?'（つづき）':''}</div>`;const t=document.createElement('table');t.className='ans';t.innerHTML=`<tbody></tbody>`;col.appendChild(d);col.appendChild(t);return {els:[d,t],target:t.tBodies[0]}});
+ // ミミ先生は最後のページの下に（入らなければ省く）
+ {const cols=[...PAGES[PAGES.length-1].querySelectorAll('.col')];const c=cols.reduce((a,b)=>a.scrollHeight<=b.scrollHeight?a:b);const d=document.createElement('div');d.innerHTML=say(3,'よくがんばったピョン！まちがえた言葉は、一覧でもう一度チェックするピョン！');const el=d.firstChild;c.appendChild(el);if(over(c))el.remove()}
+ finish((n<N?`選んだ範囲では${n}問しか作れないので、${n}問にしました。`:'')+(nw&&S.some(x=>x.g.id==='imi')?'同じ意味の漢字は、選ぶ問題になります。':''));
 }
 $('mktest').onclick=makeTest;
 
