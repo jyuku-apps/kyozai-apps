@@ -34,6 +34,11 @@
 - 単語リストは `apps/eigo-map/index.html` の `const THEMES=`。1行＝[英語,品詞,意味]。学年・ページ・読みは同じファイルの `DB` から引く
 - 元データは `tools/eigo-theme/`（themes.py＝テーマと語、ov.py＝短い意味・会話・不規則動詞、mk.py＝組み立てと語数チェック）
 
+## 古典単語ツール（apps/koten）
+- アーティファクトではなく、`tools/koten/` を直して `python3 tools/koten/build.py` で作る。**`apps/koten/index.html` は手で直さない**
+- `words.py`＝150語（意味・例文・訳・覚え方）、`sources.py`＝頻出順の根拠（単語一覧7つと、公立入試の古文17回分に出た語）、`src/`＝画面
+- 紙のデザイン・ミミ先生の絵・PDF保存は `apps/kanji-goku/index.html` から取り出して使う
+
 ## 懇談会の日程（apps/kondan・apps/kondan-minami・apps/kondan-renshu・kondan）
 - アーティファクトではなく、`tools/kondan/src/` を直して `python3 tools/kondan/src/build.py` で作る。**`apps/kondan/`・`apps/kondan-minami/`・`apps/kondan-renshu/`・`kondan/` の index.html は手で直さない**
 - `apps/kondan/` … 植田教室の画面、`apps/kondan-minami/` … 南教室の画面（どちらも本番用）。教室ごとに別のスプレッドシートに保存する。スクリプトは同じもの。専用リンク（`#k-合言葉`）から開く。リンクはスプレッドシートのシート「開くリンク」にある。合言葉なしでは名簿と回答は取り出せない。iPhoneのホーム画面から直接開けるように、このページには manifest を付けない

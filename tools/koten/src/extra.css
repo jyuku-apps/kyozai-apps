@@ -1,0 +1,52 @@
+/* ===== 古典単語ツール ===== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip,label.g{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;border:1.5px solid var(--edge);border-radius:10px;padding:6px 12px;background:var(--bg);font-weight:700}
+.chip .note,label.g .note{font-weight:400}
+label.g input,.chip input{flex:none}
+.kj{font-weight:400;font-size:.8em;opacity:.8}
+#pvb u{text-decoration:none;border-bottom:2px solid var(--acc)}
+.pg{--k:1}
+.pg .kj{display:inline-block;font-size:.72em;color:#444;opacity:1}
+.pg .ai{display:inline-block;background:#1e5aa8;color:#fff;font-size:6.5pt;font-weight:700;line-height:1.4;border-radius:1mm;padding:0 1mm;margin:0 .8mm;vertical-align:1.5px}
+.pg table.l td.w{font-size:calc(11.5pt*var(--k));line-height:1.3}
+.pg table.l td.m{font-weight:700}
+.pg table.l td.no{padding-left:0;text-align:center}
+.pg .tp{display:block;font-weight:400;font-size:.76em;color:#c2185b;line-height:1.3}
+.pg .tr2{display:block;font-size:.9em;color:#555;line-height:1.35}
+.pg .tr2 u{border-bottom:0;color:#c2185b;font-weight:700}
+.pg .src{font-size:.78em;color:#777}
+.pg u{white-space:normal}
+.pg .qq{font-size:calc(10.5pt*var(--k));padding:calc(1.1mm*var(--k)*var(--k)) 0}
+.pg .qq .ht{font-size:.8em}
+.pg .qq .op{white-space:normal;margin-right:4mm}
+.pg .qq .ln{flex:0 0 66mm;height:calc(8mm*var(--k))}
+.pg table.ans{table-layout:fixed}
+.pg table.ans td{font-size:calc(9pt*var(--k));padding:calc(.4mm*var(--k)) 1.2mm}
+.pg td.ah{background:#e6f0fb;font-weight:900}
+.pg .ana{display:inline-block;height:6mm;border:.3mm solid #888;border-radius:1mm;background:#fff;vertical-align:middle}
+.pg .ana.w{display:block;width:88%;margin:0 auto 1mm}
+.pg .zu{padding-top:1.5mm}
+.pg .ops.o2 .op,.pg .ops.o4 .op{margin:0;padding-right:2mm;vertical-align:top;width:50%}
+.pg .ops.o4 .op{width:25%}
+.pg table.ans td.n{width:auto;font-size:calc(8.5pt*(.6 + .4*var(--k)))}
+.pg .zu{display:flex;flex-direction:column;height:100%;justify-content:space-between}
+.pg .zu .head{margin:0 0 1.2mm}
+.pg .day{display:flex;border-radius:2mm;overflow:hidden}
+.pg .day>div{flex:1;text-align:center;padding:2.2mm .5mm;line-height:1.35}
+.pg .day b{display:block;font-size:12.5pt}
+.pg .day small{display:block;font-size:9pt}
+.pg .day span:not(.ana){display:block;font-size:7.8pt}
+.pg .z2{display:flex;gap:5mm}
+.pg .clk svg{width:82mm;height:82mm;display:block}
+.pg .cap{font-size:8.5pt;color:#555;text-align:center}
+.pg table.z{width:100%;border-collapse:collapse}
+.pg table.z td{border:.3mm solid #999;padding:1.1mm 1.5mm;font-size:9.4pt;vertical-align:middle}
+.pg table.z td.n{width:12mm;color:#111;font-size:9.8pt}
+.pg table.z td.sn{width:10mm;text-align:center;font-weight:900;font-size:14pt}
+.pg .sca{display:flex;align-items:center;gap:1.5mm}
+.pg .sca>div{flex:1;border-radius:2mm;text-align:center;padding:1.6mm}
+.pg .sca b{font-size:13pt;display:block}
+.pg .sca span:not(.ana){font-size:9.5pt}
+.pg .sca i{font-style:normal;font-weight:900;color:#555}
+.pg table.z td.nw{white-space:nowrap;font-size:9pt}
+.pg .zu .z2 table.z b{white-space:nowrap}
