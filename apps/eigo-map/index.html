@@ -224,6 +224,21 @@ nav.tabs button:focus-visible{outline:3px solid #fab005;outline-offset:-3px}
 #view-words table.lst.irt td{padding:1.4mm 1.8mm;height:8.6mm;vertical-align:middle}
 #view-words table.lst.tight td{padding:.5mm 1.8mm;line-height:1.3}
 #view-words table.lst.tight td.yo{line-height:1.3}
+#view-words .pg.fit table.lst td{padding:var(--rp) 1.8mm;height:auto;font-size:var(--fs);line-height:1.3;vertical-align:middle}
+#view-words .pg.fit table.lst td{word-break:keep-all;overflow-wrap:break-word}
+#view-words .pg.fit table.lst td.sm{font-size:9pt}
+#view-words .pg.fit table.lst td.yo{font-size:calc(var(--fs)*.95)}
+#view-words .pg.fit table.lst.irr td{padding-left:1.2mm;padding-right:1.2mm;font-size:calc(var(--fs)*.93)}
+#view-words .pg.fit table.lst.irr td.sm{font-size:8.5pt}
+#view-words .pg.fit table.lst.irr th{padding-left:1.2mm;padding-right:1.2mm;white-space:nowrap}
+#view-words .pg.fit table.lst .blank{min-width:26mm}
+#view-words .pg.fit .q{padding:var(--qp) 0;font-size:var(--qs)}
+#view-words .pg.fit .q .pr .ln{height:var(--ln)}
+#view-words .pg.fit.ans .q{padding:var(--ap) 0;font-size:var(--as)}
+#view-words .pg.fit .cols>.c{padding-left:4mm;padding-right:4mm}
+#view-words .pg.fit .cols{align-items:stretch}
+#view-words .pg.fit .cols>.c:first-child{padding-left:0}
+#view-words .pg.fit .cols>.c:last-child{padding-right:0}
 @media (max-width:600px){#view-words .themes{grid-template-columns:1fr 1fr}#view-words .themes button{padding:8px 10px}}
 @media print{@page{size:A4;margin:0}
 #view-words header,#view-words main>*:not(#sheetwrap),#view-words #sheetbar{display:none!important}
@@ -714,7 +729,29 @@ function today(){const d=new Date();return `${d.getMonth()+1}月${d.getDate()}�
 function msg(t){$('status').textContent=t||''}
 
 /* ---------- 紙のつくり（はみ出したら次のページへ） ---------- */
-function newPg(html){const p=document.createElement('div');p.className='pg';p.innerHTML=html;$('sheet').appendChild(p);return p}
+/* テーマ別：ページが埋まるように、行の高さと文字の大きさを自動で決める
+   FIT=0（いちばんつめた形）で何ページになるかを数え、同じページ数のまま、いちばん大きくできる値をさがす */
+let FIT=null,COLMAX=0;
+const mix=(a,b,t)=>(a+(b-a)*t).toFixed(3);
+function newPg(html){
+  const p=document.createElement('div');p.className='pg';p.innerHTML=html;
+  if(FIT!==null){const t=FIT,f=Math.min(1,t*2);p.classList.add('fit');
+    const v={rp:mix(.35,4.2,t)+'mm',fs:mix(9.5,11.5,f)+'pt',qp:mix(.55,2.6,t)+'mm',qs:mix(10.5,12,f)+'pt',ln:mix(5,12,t)+'mm',ap:mix(.45,7.5,t)+'mm',as:(t<.5?mix(9.5,11.5,f):mix(9,14,t))+'pt'};
+    for(const k in v)p.style.setProperty('--'+k,v[k])}
+  $('sheet').appendChild(p);return p}
+const nb=s=>s.replace(/…[^、／\s(（…<&]+/g,m=>`<span style="white-space:nowrap">${m}</span>`).replace(/、<span/g,'、<wbr><span');
+function fitPages(draw,n){
+  if(MODE!=='theme'){draw();return}
+  const s=$('sheet'),base=s.children.length;
+  const run=t=>{while(s.children.length>base)s.lastElementChild.remove();FIT=t;draw();return s.children.length-base};
+  COLMAX=0;
+  const N=run(0);let lo=0,hi=1;
+  if(run(1)<=N)lo=1;else for(let k=0;k<8;k++){const m=(lo+hi)/2;if(run(m)<=N)lo=m;else hi=m}
+  run(lo);
+  // 2列のもの：左だけ長くならないように、列の長さをそろえる
+  if(n){COLMAX=Math.ceil(n/(2*N));if(run(lo)>N){COLMAX=0;run(lo)}}
+  FIT=null;COLMAX=0;
+}
 function room(pg,el){const pb=parseFloat(getComputedStyle(pg).paddingBottom)||0;return el.getBoundingClientRect().bottom<=pg.getBoundingClientRect().bottom-pb+0.5}
 function numberPages(){const ps=[...document.querySelectorAll('#sheet .pg')];ps.forEach((p,i)=>{const f=document.createElement('div');f.className='foot';f.innerHTML=`<span>${esc(SHEETNAME)}</span><span>${i+1} / ${ps.length}</span>`;p.appendChild(f)})}
 function openSheet(){const s=$('sheet');s.innerHTML='';s.style.display='block';$('sheetbar').style.display='flex';return s}
@@ -741,17 +778,19 @@ function makeList(){
   const thead=`<thead><tr><th style="width:9mm">No.</th>${ck?'<th style="width:8mm">✓</th>':''}<th style="width:${kw?48:yo?34:36}mm">英語</th>${yo?'<th style="width:'+(kw?46:30)+'mm">読み方</th>':''}${kw?'':`<th style="width:${yo?11:12}mm">品詞</th>`}<th>意味</th>${pg?'<th style="width:21mm">学年・P</th>':''}${fd?`<th style="width:${ny?24:18}mm">${ny?'入試で出た':'頻出/難'}</th>`:''}</tr></thead>`;
   const first=`<h3>${th?esc(themeName()):'英単語リスト（NEW HORIZON）'}</h3><div class="meta"><div class="nm">名前：</div><div class="sc">${today()}　${a.length}${kw?'個':'語'}</div></div>${th?`<p class="lead">${esc(TH.desc)}</p>`:`<div class="range">範囲：${esc(cond())}</div>`}${yo?'<div class="range">※読み方はカタカナでの目安です（太字＝強く読むところ）。実際の発音は音声で確かめましょう。</div>':''}`;
   const next=`<div class="meta mini"><span>${th?esc(themeName()):'英単語リスト'}（つづき）</span><span>${a.length}${kw?'個':'語'}</span></div>`;
+  fitPages(()=>{
   let page=newPg(first),tb;
   const mkTable=()=>{const t=document.createElement('table');t.className='lst'+(th&&mode==='both'&&!ck?' tight':'');t.innerHTML=thead+'<tbody></tbody>';page.appendChild(t);return t.tBodies[0]};
   tb=mkTable();
   a.forEach((r,i)=>{
     const tr=document.createElement('tr');
     const en=mode==='jp'?'<span class="blank">&nbsp;</span>':esc(r[0]);
-    const jp=mode==='en'?'':esc(shortM(r[2],K));
+    const jp=mode==='en'?'':th?nb(esc(shortM(r[2],K))):esc(shortM(r[2],K));
     tr.innerHTML=`<td class="n">${i+1}</td>${ck?'<td class="chk">□</td>':''}<td><b>${en}</b></td>${yo?`<td class="yo">${yh(r[10])}</td>`:''}${kw?'':`<td class="sm">${esc(r[1])}</td>`}<td>${jp}</td>${pg?`<td class="sm">${gp(r)}</td>`:''}${fd?`<td class="sm">${fdCell(r)}</td>`:''}`;
     if(pairs&&i%2===0)tr.className='blk';
     tb.appendChild(tr);
     if(!room(page,tr)&&tb.rows.length>1){const mv=pairs&&i%2===1?[tb.rows[tb.rows.length-2],tr]:[tr];mv.forEach(x=>x.remove());page=newPg(next);tb=mkTable();mv.forEach(x=>tb.appendChild(x))}
+  });
   });
   finishSheet();
 }
@@ -759,31 +798,34 @@ function makeList(){
 /* 不規則動詞：3つの形の表 */
 const irrType=r=>{const a=r[0],b=r.t.p,c=r.t.pp.split(' / ')[0];return b===c?(a===b?'3つ同じ':'うしろ同じ'):a===c?'両はし同じ':'全部ちがう'};
 function irrTable(a,head,next,cls,rowf,thead){
+  fitPages(()=>{
   let page=newPg(head),tb;
   const mk=()=>{const t=document.createElement('table');t.className='lst '+cls;t.innerHTML=thead+'<tbody></tbody>';page.appendChild(t);return t.tBodies[0]};
   tb=mk();
   a.forEach((r,i)=>{const tr=document.createElement('tr');tr.innerHTML=rowf(r,i);tb.appendChild(tr);
     if(!room(page,tr)&&tb.rows.length>1){tb.removeChild(tr);page=newPg(next);tb=mk();tb.appendChild(tr)}});
+  });
 }
 function irrList(a,mode,yo,pg,ck){
   SHEETNAME=TH.name+'　リスト';openSheet();
   const bl='<span class="blank" style="min-width:22mm">&nbsp;</span>',en=s=>mode==='jp'?bl:`<b>${esc(s)}</b>`;
   irrTable(a,`<h3>${esc(TH.name)}</h3><div class="meta"><div class="nm">名前：</div><div class="sc">${today()}　${a.length}語</div></div><p class="lead">「cut - cut - cut」のように3つ続けて声に出すと覚えやすい。read の過去形・過去分詞は、つづりは同じで「レッド」と読む。be の過去形は、主語が I・he・she・it や1人[1つ]なら was、you や2人[2つ]以上なら were。</p>`,
    `<div class="meta mini"><span>${esc(TH.name)}（つづき）</span><span>${a.length}語</span></div>`,'irr',
-   (r,i)=>`<td class="n">${i+1}</td>${ck?'<td class="chk">□</td>':''}<td>${en(r[0])}</td>${yo?`<td class="yo">${yh(r[10])}</td>`:''}<td>${mode==='en'?'':esc(r[2])}</td><td>${en(r.t.p)}</td><td>${en(r.t.pp)}</td><td class="sm">${irrType(r)}</td>${pg?`<td class="sm">${gp(r)}</td>`:''}`,
+   (r,i)=>`<td class="n">${i+1}</td>${ck?'<td class="chk">□</td>':''}<td>${en(r[0])}</td>${yo?`<td class="yo">${yh(r[10])}</td>`:''}<td>${mode==='en'?'':nb(esc(r[2]))}</td><td>${en(r.t.p)}</td><td>${en(r.t.pp)}</td><td class="sm">${irrType(r)}</td>${pg?`<td class="sm">${gp(r)}</td>`:''}`,
    `<thead><tr><th style="width:9mm">No.</th>${ck?'<th style="width:8mm">✓</th>':''}<th style="width:${mode==='jp'?27:24}mm">原形</th>${yo?'<th style="width:22mm">読み方</th>':''}<th>意味</th><th style="width:27mm">過去形</th><th style="width:${mode==='jp'?27:31}mm">過去分詞</th><th style="width:20mm">タイプ</th>${pg?'<th style="width:17mm">学年・P</th>':''}</tr></thead>`);
   finishSheet();
 }
 function irrTest(picked,seed,ans){
   const n=picked.length,title='不規則動詞テスト';SHEETNAME=title+' 問題番号'+seed;openSheet();
   const th=`<thead><tr><th style="width:9mm">No.</th><th style="width:30mm">原形</th><th>意味</th><th style="width:44mm">過去形</th><th style="width:48mm">過去分詞</th></tr></thead>`;
-  irrTable(picked,`<h3>${title}</h3><div class="meta"><div class="nm">名前：</div><div class="sc">${today()}　　得点　　　／${n*2}</div></div><div class="range">次の動詞の過去形と過去分詞を書きなさい。（1つ1点・問題番号 ${seed}）</div>`,`<div class="meta mini"><span>${title}（つづき）</span><span>問題番号 ${seed}</span></div>`,'irt',(r,i)=>`<td class="n">${i+1}</td><td><b>${esc(r[0])}</b></td><td>${esc(r[2])}</td><td></td><td></td>`,th);
-  irrTable(picked,`<h3>答え　<span style="font-size:10pt;font-weight:400">（${title}　問題番号 ${seed}）</span></h3>`,`<div class="meta mini"><span>答え（つづき）</span><span>問題番号 ${seed}</span></div>`,'irr',(r,i)=>`<td class="n">${i+1}</td><td>${esc(r[0])}</td><td>${esc(r[2])}${ans?` <small style="white-space:nowrap">（${gp(r)}）</small>`:''}</td><td><b>${esc(r.t.p)}</b></td><td><b>${esc(r.t.pp)}</b></td>`,th);
+  irrTable(picked,`<h3>${title}</h3><div class="meta"><div class="nm">名前：</div><div class="sc">${today()}　　得点　　　／${n*2}</div></div><div class="range">次の動詞の過去形と過去分詞を書きなさい。（1つ1点・問題番号 ${seed}）</div>`,`<div class="meta mini"><span>${title}（つづき）</span><span>問題番号 ${seed}</span></div>`,'irt',(r,i)=>`<td class="n">${i+1}</td><td><b>${esc(r[0])}</b></td><td>${nb(esc(r[2]))}</td><td></td><td></td>`,th);
+  irrTable(picked,`<h3>答え　<span style="font-size:10pt;font-weight:400">（${title}　問題番号 ${seed}）</span></h3>`,`<div class="meta mini"><span>答え（つづき）</span><span>問題番号 ${seed}</span></div>`,'irr',(r,i)=>`<td class="n">${i+1}</td><td>${esc(r[0])}</td><td>${nb(esc(r[2]))}${ans?` <small style="white-space:nowrap">（${gp(r)}）</small>`:''}</td><td><b>${esc(r.t.p)}</b></td><td><b>${esc(r.t.pp)}</b></td>`,th);
   finishSheet();
 }
 
 /* 2列に問題を並べ、列→次の列→次のページの順にあふれさせる */
-function layoutCols(units,firstHead,nextHead,cls){
+function layoutCols(units,firstHead,nextHead,cls){fitPages(()=>drawCols(units,firstHead,nextHead,cls),units.length)}
+function drawCols(units,firstHead,nextHead,cls){
   let page=newPg(firstHead);if(cls)page.classList.add(cls);let cols,ci;
   const fresh=()=>{cols=document.createElement('div');cols.className='cols';cols.innerHTML='<div class="c"></div><div class="c"></div>';page.appendChild(cols);ci=0};
   fresh();
@@ -792,7 +834,7 @@ function layoutCols(units,firstHead,nextHead,cls){
     const put=()=>{[...el.childNodes].forEach(n=>cols.children[ci].appendChild(n.cloneNode(true)))};
     const last=()=>cols.children[ci].lastElementChild;
     put();
-    if(!room(page,last())){
+    if(!room(page,last())||(COLMAX&&cols.children[ci].querySelectorAll('.q').length>COLMAX)){
       const c=cols.children[ci];const n=el.childNodes.length;for(let k=0;k<n;k++)c.removeChild(c.lastChild);
       if(ci===0){ci=1;put()}
       else{page=newPg(nextHead);if(cls)page.classList.add(cls);fresh();put()}
