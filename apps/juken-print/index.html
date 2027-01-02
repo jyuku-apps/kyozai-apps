@@ -6,7 +6,7 @@
 <title>受験プリント印刷アプリ</title>
 <meta name="claude:search" content="中学受験の練習プリントと本番形式の模試をまとめた印刷アプリ。A4のページを一覧で見て、印刷したいページにチェックを入れ、PDFにして保存してから印刷する。日ごとの練習プリント、国語・算数の模試、解答ページを選べる。プリント集、教材の印刷ツール。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181c,#ececee);--mute:light-dark(#5d6068,#a4a7ae);--line:light-dark(#dcdde1,#33353b);--card:light-dark(#f4f4f6,#1d1f23);--red:light-dark(#d7263d,#ff5a6e);--redink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -87,7 +87,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
 <script id="pages" type="application/json">[{"id": "w1-d1-m", "group": "第1週 練習プリント", "label": "Day 1 12/16 算数（割合）", "kind": "問題"}, {"id": "w1-d1-k", "group": "第1週 練習プリント", "label": "Day 1 12/16 国語（接続語・抜き出し）", "kind": "問題"}, {"id": "w1-d2-m", "group": "第1週 練習プリント", "label": "Day 2 12/17 算数（速さ）", "kind": "問題"}, {"id": "w1-d2-k", "group": "第1週 練習プリント", "label": "Day 2 12/17 国語（物語の心情）", "kind": "問題"}, {"id": "w1-d3-m", "group": "第1週 練習プリント", "label": "Day 3 12/18 算数（比）", "kind": "問題"}, {"id": "w1-d3-k", "group": "第1週 練習プリント", "label": "Day 3 12/18 国語（説明文の要旨）", "kind": "問題"}, {"id": "w1-d4-m", "group": "第1週 練習プリント", "label": "Day 4 12/19 算数（面積）", "kind": "問題"}, {"id": "w1-d4-k", "group": "第1週 練習プリント", "label": "Day 4 12/19 国語（敬語・短い作文）", "kind": "問題"}, {"id": "w1-d5-m", "group": "第1週 練習プリント", "label": "Day 5 12/20 算数（比例・水そう）", "kind": "問題"}, {"id": "w1-d5-k", "group": "第1週 練習プリント", "label": "Day 5 12/20 国語（指示語）", "kind": "問題"}, {"id": "w1-d6-m", "group": "第1週 練習プリント", "label": "Day 6 12/21 算数（角度）", "kind": "問題"}, {"id": "w1-d6-k", "group": "第1週 練習プリント", "label": "Day 6 12/21 国語（心情の変化と記述）", "kind": "問題"}, {"id": "w1-d7-m", "group": "第1週 練習プリント", "label": "Day 7 12/22 算数（速さと比のまとめ）", "kind": "問題"}, {"id": "w1-d7-k", "group": "第1週 練習プリント", "label": "Day 7 12/22 国語（意見文と自分の考え）", "kind": "問題"}, {"id": "w1-ans", "group": "第1週 練習プリント", "label": "解答（第1週）", "kind": "解答"}, {"id": "m1-k1", "group": "本番形式 第1回", "label": "国語 1/5（一・二）", "kind": "問題"}, {"id": "m1-k2", "group": "本番形式 第1回", "label": "国語 2/5（三 本文）", "kind": "問題"}, {"id": "m1-k3", "group": "本番形式 第1回", "label": "国語 3/5（三 問い）", "kind": "問題"}, {"id": "m1-k4", "group": "本番形式 第1回", "label": "国語 4/5（四 本文）", "kind": "問題"}, {"id": "m1-k5", "group": "本番形式 第1回", "label": "国語 5/5（四 問い）", "kind": "問題"}, {"id": "m1-s1", "group": "本番形式 第1回", "label": "算数 1/3（1・2）", "kind": "問題"}, {"id": "m1-s2", "group": "本番形式 第1回", "label": "算数 2/3（3・4）", "kind": "問題"}, {"id": "m1-s3", "group": "本番形式 第1回", "label": "算数 3/3（5・6）", "kind": "問題"}, {"id": "m1-ans", "group": "本番形式 第1回", "label": "解答（第1回）", "kind": "解答"}, {"id": "m2-k1", "group": "本番形式 第2回", "label": "国語 1/5（一・二）", "kind": "問題"}, {"id": "m2-k2", "group": "本番形式 第2回", "label": "国語 2/5（三 本文）", "kind": "問題"}, {"id": "m2-k3", "group": "本番形式 第2回", "label": "国語 3/5（三 問い）", "kind": "問題"}, {"id": "m2-k4", "group": "本番形式 第2回", "label": "国語 4/5（四 本文）", "kind": "問題"}, {"id": "m2-k5", "group": "本番形式 第2回", "label": "国語 5/5（四 問い）", "kind": "問題"}, {"id": "m2-s1", "group": "本番形式 第2回", "label": "算数 1/3（1・2）", "kind": "問題"}, {"id": "m2-s2", "group": "本番形式 第2回", "label": "算数 2/3（3・4）", "kind": "問題"}, {"id": "m2-s3", "group": "本番形式 第2回", "label": "算数 3/3（5・6）", "kind": "問題"}, {"id": "m2-ans", "group": "本番形式 第2回", "label": "解答（第2回）", "kind": "解答"}, {"id": "m3-k1", "group": "本番形式 第3回", "label": "国語 1/5（一・二）", "kind": "問題"}, {"id": "m3-k2", "group": "本番形式 第3回", "label": "国語 2/5（三 本文）", "kind": "問題"}, {"id": "m3-k3", "group": "本番形式 第3回", "label": "国語 3/5（三 問い）", "kind": "問題"}, {"id": "m3-k4", "group": "本番形式 第3回", "label": "国語 4/5（四 本文）", "kind": "問題"}, {"id": "m3-k5", "group": "本番形式 第3回", "label": "国語 5/5（四 問い）", "kind": "問題"}, {"id": "m3-s1", "group": "本番形式 第3回", "label": "算数 1/3（1・2）", "kind": "問題"}, {"id": "m3-s2", "group": "本番形式 第3回", "label": "算数 2/3（3・4）", "kind": "問題"}, {"id": "m3-s3", "group": "本番形式 第3回", "label": "算数 3/3（5・6）", "kind": "問題"}, {"id": "m3-ans", "group": "本番形式 第3回", "label": "解答（第3回）", "kind": "解答"}]</script>
 <script>
-{
+(function(){
 const pages = JSON.parse(document.getElementById('pages').textContent);
 const groups = [...new Set(pages.map(p => p.group))];
 const KEY = 'print-sel-v1';
@@ -196,7 +196,7 @@ $('make').addEventListener('click', async () => {
 });
 
 render();
-}
+})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
